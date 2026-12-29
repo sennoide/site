@@ -1,0 +1,29 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LyricPage from '../../../components/LyricPage.astro';
+
+export async function getStaticPaths() {
+  const [lyrics, releases] = await Promise.all([
+    getCollection('lyrics'),
+    getCollection('releases'),
+  ]);
+  const releasesById = new Map(releases.map((release) => [release.id, release]));
+
+  return lyrics.flatMap((lyric) => {
+    const release = releasesById.get(lyric.data.release);
+    if (!release) {
+      throw new Error(`Lyric ${lyric.id} references unknown release "${lyric.data.release}"`);
+    }
+    return [{ params: { slug: lyric.id }, props: { lyric, release } }];
+  });
+}
+
+interface Props {
+  lyric: CollectionEntry<'lyrics'>;
+  release: CollectionEntry<'releases'>;
+}
+
+const { lyric, release } = Astro.props;
+---
+
+<LyricPage lyric={lyric} release={release} />

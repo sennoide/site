@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 18
-title: "Interlude #6"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 19
 ---
+
 ## Interlude #6
 #### Instrumental
 ---

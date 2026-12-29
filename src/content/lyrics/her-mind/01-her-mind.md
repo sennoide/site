@@ -1,9 +1,8 @@
 ---
-release: "her-mind"
-trackIndex: 0
-title: "Her Mind"
-instrumental: true
+release: her-mind
+track: 1
 ---
+
 ## Her Mind
 #### Instrumental
 ---

@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 1
-title: "Nordest-indo"
-instrumental: true
+release: tropical-sunset
+track: 2
 ---
+
 ## Nordest-indo
 #### Instrumental
 ---

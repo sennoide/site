@@ -1,9 +1,8 @@
 ---
-release: "do-outro-lado"
-trackIndex: 0
-title: "Do Outro Lado"
-instrumental: true
+release: do-outro-lado
+track: 1
 ---
+
 ## Do Outro Lado
 #### Instrumental
 ---

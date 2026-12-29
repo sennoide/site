@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 0
-title: "Tamos Aí"
-instrumental: false
+release: snippets-season-iii
+track: 1
 ---
+
 ## Tamos Aí
 ### Letra
 #### Verso

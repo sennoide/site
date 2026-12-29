@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 4
-title: "The Inner Voice"
-instrumental: false
+release: snippets-season-iii
+track: 5
 ---
+
 ## The Inner Voice
 ### Letra
 #### Verso

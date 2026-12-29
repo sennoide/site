@@ -1,9 +1,8 @@
 ---
-release: "let-there-be-brog"
-trackIndex: 4
-title: "Standing Tall"
-instrumental: false
+release: let-there-be-brog
+track: 5
 ---
+
 ## Standing Tall
 ### Letra
 #### Verso

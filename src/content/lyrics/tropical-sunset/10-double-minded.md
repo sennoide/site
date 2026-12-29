@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 9
-title: "Double-minded?"
-instrumental: true
+release: tropical-sunset
+track: 10
 ---
+
 ## Double-minded?
 #### Instrumental
 ---

@@ -142,6 +142,48 @@ A release's filename becomes its URL slug and its position in
 `relatedReleases`/`relatedVideos` elsewhere, so pick it once and avoid
 renaming later (it'd break any links pointing at it).
 
+## Adding or editing a lyric
+
+Lyric sheets live in `src/content/lyrics/<release-slug>/` — one Markdown
+file per track, prefixed with its two-digit track number (e.g.
+`let-there-be-brog/01-anne.md`). The frontmatter only needs the release
+slug and 1-based track position:
+
+```md
+---
+release: let-there-be-brog
+track: 1
+---
+
+## Anne
+### Letra
+#### Verso
+...lyric lines, blank line between stanzas...
+
+---
+### Ficha Técnica
+#### Criação:
+Ayrton Farias: Composição e arranjo
+#### Instrumentos:
+Ayrton Farias: Vozes, Guitarra
+```
+
+- The `####` heading under `### Letra` is the section label shown above
+  the stanza (`Verso`, `Refrão`, `Ponte`, `Pré-verso`, `Coda`, …) — the
+  page translates common labels on the English route automatically.
+- For an instrumental track, keep just `#### Instrumental` under
+  `### Letra` (no lines) — the page shows an instrumental notice instead
+  of lyrics.
+- Anything after the `---` goes into the **Ficha Técnica** block; each
+  `####` heading there is a credit group, and `Name: Role` lines are
+  styled as name + role.
+- Lyric text is never translated — both language routes show the same
+  words, only the surrounding chrome changes.
+- A release only shows up in the `/letras` gallery if at least one lyric
+  file points at its slug; track titles and audio/artwork always come
+  from the release's own frontmatter, so there's no need to duplicate
+  them here.
+
 ## Rewriting the About page
 
 `src/pages/about.astro` (Portuguese) and `src/pages/en/about.astro`
@@ -176,28 +218,3 @@ text you want to change, and edit the `pt`/`en` pair together.
 - Run `npm run dev` and click through the changed pages before shipping.
 - See the README's **Before this goes live** section for the remaining
   non-content items (production domain, etc.).
-
-
-## Managing the lyrics archive
-
-The **Letras / Lyrics** section is generated from `src/content/lyrics/`.
-Each Markdown file represents one track and keeps the original lyrics,
-instrumental note, technical sheet, and any accompanying comments together.
-
-- The first directory level is the release ID used by
-  `src/content/releases/` (for example, `let-there-be-brog/`).
-- The filename starts with the track number, followed by a readable slug.
-  The number is zero-padded (`01-`, `02-`, etc.) and follows the release's
-  `tracks` order.
-- The frontmatter fields are `release`, `trackIndex` (zero-based), `title`,
-  and `instrumental`. Keep `trackIndex` aligned with the matching entry in
-  the release's `tracks` array.
-- The Markdown body is rendered as written. The source lyrics and notes are
-  not translated automatically; both language versions of the site display
-  the original text.
-- Each song page reuses the release's audio queue and starts with that song
-  selected. The rest of the album remains available in the player.
-
-To add a track page, copy an existing file in the matching release folder,
-update its frontmatter and body, and run `npm run build` to verify the
-static routes.

@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 11
-title: "Peculiar Weather"
-instrumental: true
+release: snippets-season-iii
+track: 12
 ---
+
 ## Peculiar Weather
 #### Instrumental
 ---

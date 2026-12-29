@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 4
-title: "Vê, Que Arretado III"
-instrumental: false
+release: tropical-sunset
+track: 5
 ---
+
 ## Vê, Que Arretado III
 ### Letra
 #### Verso

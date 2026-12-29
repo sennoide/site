@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 8
-title: "I Wasn't Hiding (take 2)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 9
 ---
+
 ## I Wasn't Hiding (take 2)
 #### Instrumental
 ---

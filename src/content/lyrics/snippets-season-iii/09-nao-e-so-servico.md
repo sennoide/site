@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 8
-title: "Não é Só Serviço"
-instrumental: false
+release: snippets-season-iii
+track: 9
 ---
+
 ## Não é Só Serviço
 ### Letra
 #### Verso

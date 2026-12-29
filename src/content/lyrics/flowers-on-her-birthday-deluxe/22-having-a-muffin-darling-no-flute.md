@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 21
-title: "Having A Muffin, Darling? (no flute)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 22
 ---
+
 ## Having a Muffin Darling? (no flute)
 #### Instrumental
 ---

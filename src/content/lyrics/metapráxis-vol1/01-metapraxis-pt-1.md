@@ -1,0 +1,23 @@
+---
+release: metapráxis-vol1
+track: 1
+---
+
+## Metapráxis, Pt. 1
+### Letra
+"Tenho que exercitar meus artifícios."
+"Pra mim o importante foi a Metapráxis."
+
+"Esta Metapráxis... É que tá me fodendo."
+
+---
+### Ficha Técnica
+#### Criação:
+Ayrton Farias: Composição e arranjo
+Ayrton Farias: Letra
+Thiago Gadêlha: Gravação e produção
+#### Instrumentos:
+Ayrton Farias: Vozes, Guitarra, Controlador MIDI
+Junior do Jarro: Bateria, Percussões
+João Marquee: Guitarra
+Henrique Albino: Saxofone Tenor

@@ -1,9 +1,8 @@
 ---
-release: "radio-cuts"
-trackIndex: 1
-title: "There is Always Time II"
-instrumental: false
+release: radio-cuts
+track: 2
 ---
+
 ## There is Always Time II
 ### Letra
 #### Verso

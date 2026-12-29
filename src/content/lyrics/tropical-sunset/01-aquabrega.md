@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 0
-title: "Aquabrega"
-instrumental: true
+release: tropical-sunset
+track: 1
 ---
+
 ## Aquabrega
 ### Letra
 #### Verso

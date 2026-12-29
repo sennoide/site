@@ -1,9 +1,8 @@
 ---
-release: "i-really-made-an-effort"
-trackIndex: 2
-title: "Abominável"
-instrumental: false
+release: i-really-made-an-effort
+track: 3
 ---
+
 ## Abominável
 ### Letra
 #### Verso

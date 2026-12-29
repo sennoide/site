@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 12
-title: "Short Notice"
-instrumental: true
+release: tropical-sunset
+track: 13
 ---
+
 ## Short Notice
 #### Instrumental
 ---

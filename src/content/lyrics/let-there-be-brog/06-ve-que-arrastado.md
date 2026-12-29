@@ -1,9 +1,8 @@
 ---
-release: "let-there-be-brog"
-trackIndex: 5
-title: "Vê, Que Arrastado"
-instrumental: true
+release: let-there-be-brog
+track: 6
 ---
+
 ## Vê, Que Arrastado
 #### Instrumental
 ---

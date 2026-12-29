@@ -1,9 +1,8 @@
 ---
-release: "sem-fronteiras"
-trackIndex: 0
-title: "Sem Fronteiras"
-instrumental: true
+release: sem-fronteiras
+track: 1
 ---
+
 ## Sem Fronteiras
 #### Instrumental
 ---

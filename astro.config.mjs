@@ -6,9 +6,9 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // GitHub Pages project site for https://github.com/sennoide/site.
-  // The repository is published under /site on the sennoide.github.io host.
-  // Keep `site` and `base` in sync for assets, sitemap, and canonical URLs.
+  // GitHub Pages project site: served from https://github.com/sennoide/site
+  // at a subpath, not the domain root. `site` must include that subpath too —
+  // sitemap and canonical/hreflang tags in BaseLayout.astro build off it.
   site: 'https://sennoide.github.io/site',
   base: '/site',
 

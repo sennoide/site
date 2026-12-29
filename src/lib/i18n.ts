@@ -101,21 +101,27 @@ export const ui = {
     'release.relatedVideos': 'Vídeos relacionados',
 
     'music.title': 'Música',
-    'lyrics.title': 'Letras',
-    'lyrics.intro': 'Letras das canções, organizadas por lançamento.',
-    'lyrics.tracks': 'faixas com material publicado',
-    'lyrics.instrumental': 'Instrumental',
-    'lyrics.back': 'Voltar para Letras',
-    'lyrics.album': 'Lançamento',
-    'lyrics.track': 'Faixa',
-    'lyrics.previous': 'Faixa anterior',
-    'lyrics.next': 'Próxima faixa',
-    'lyrics.read': 'Ler letra',
-    'lyrics.empty': 'Ainda não há letras publicadas.',
     'music.aiSection': 'Rearranjos com IA',
     'music.aiSectionNote':
       'Composições anteriores de Sennóide, reimaginadas com ferramentas de orquestração e arranjo assistidas por IA. As composições originais continuam inteiramente autorais.',
     'music.empty': 'Nenhum lançamento por aqui ainda.',
+
+    'lyrics.title': 'Letras',
+    'lyrics.intro': 'Todas as letras do acervo, álbum por álbum.',
+    'lyrics.summary.albums': 'álbuns',
+    'lyrics.summary.tracks': 'faixas',
+    'lyrics.empty': 'Nenhuma letra por aqui ainda.',
+    'lyrics.back': 'Voltar para Letras',
+    'lyrics.short': 'Letra',
+    'lyrics.view': 'Ver letra',
+    'lyrics.track': 'Faixa',
+    'lyrics.album': 'Álbum',
+    'lyrics.albumLink': 'Letras deste álbum',
+    'lyrics.credits': 'Ficha Técnica',
+    'lyrics.instrumental': 'Instrumental',
+    'lyrics.instrumentalNotice': 'Faixa instrumental — sem letra.',
+    'lyrics.prev': 'Faixa anterior',
+    'lyrics.next': 'Próxima faixa',
 
     'videos.title': 'Vídeos',
     'videos.empty': 'Nenhum vídeo por aqui ainda.',
@@ -217,21 +223,27 @@ export const ui = {
     'release.relatedVideos': 'Related videos',
 
     'music.title': 'Music',
-    'lyrics.title': 'Lyrics',
-    'lyrics.intro': 'Song lyrics, organized by release.',
-    'lyrics.tracks': 'tracks with published material',
-    'lyrics.instrumental': 'Instrumental',
-    'lyrics.back': 'Back to lyrics',
-    'lyrics.album': 'Release',
-    'lyrics.track': 'Track',
-    'lyrics.previous': 'Previous track',
-    'lyrics.next': 'Next track',
-    'lyrics.read': 'Read lyrics',
-    'lyrics.empty': 'No lyrics have been published yet.',
     'music.aiSection': 'AI Arrangements',
     'music.aiSectionNote':
       'Earlier Sennóide compositions, reimagined with AI-assisted orchestration and arrangement tools. The original compositions remain entirely mine.',
     'music.empty': 'Nothing released here yet.',
+
+    'lyrics.title': 'Lyrics',
+    'lyrics.intro': 'Every lyric in the archive, album by album.',
+    'lyrics.summary.albums': 'albums',
+    'lyrics.summary.tracks': 'tracks',
+    'lyrics.empty': 'No lyrics here yet.',
+    'lyrics.back': 'Back to Lyrics',
+    'lyrics.short': 'Lyrics',
+    'lyrics.view': 'View lyrics',
+    'lyrics.track': 'Track',
+    'lyrics.album': 'Album',
+    'lyrics.albumLink': 'Lyrics for this album',
+    'lyrics.credits': 'Credits',
+    'lyrics.instrumental': 'Instrumental',
+    'lyrics.instrumentalNotice': 'Instrumental track — no lyrics.',
+    'lyrics.prev': 'Previous track',
+    'lyrics.next': 'Next track',
 
     'videos.title': 'Videos',
     'videos.empty': 'Nothing here yet.',
@@ -281,18 +293,8 @@ export function useTranslations(lang: Lang) {
  */
 export function getLocalizedPath(pathname: string, targetLang: Lang): string {
   const withoutBase = stripBase(pathname);
-
-  // The Portuguese archive uses the natural-language slug /letras,
-  // while the English version uses /en/lyrics. Keep deep links aligned
-  // when switching languages, including album and track pages.
-  if (targetLang === 'en' && (withoutBase === '/letras' || withoutBase.startsWith('/letras/'))) {
-    return withBase(withoutBase.replace(/^\/letras/, '/en/lyrics'));
-  }
-  if (targetLang === 'pt' && (withoutBase === '/en/lyrics' || withoutBase.startsWith('/en/lyrics/'))) {
-    return withBase(withoutBase.replace(/^\/en\/lyrics/, '/letras'));
-  }
-
   const withoutEnPrefix = withoutBase.replace(/^\/en(\/|$)/, '/');
+
   const result =
     targetLang === 'en'
       ? withoutEnPrefix === '/'

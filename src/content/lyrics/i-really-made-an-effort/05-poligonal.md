@@ -1,9 +1,8 @@
 ---
-release: "i-really-made-an-effort"
-trackIndex: 4
-title: "Poligonal"
-instrumental: true
+release: i-really-made-an-effort
+track: 5
 ---
+
 ## Poligonal
 #### Instrumental
 ---

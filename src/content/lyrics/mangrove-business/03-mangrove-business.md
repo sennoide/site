@@ -1,9 +1,8 @@
 ---
-release: "mangrove-business"
-trackIndex: 2
-title: "Mangrove Business"
-instrumental: true
+release: mangrove-business
+track: 3
 ---
+
 ## Mangrove Business
 #### Instrumental
 ---

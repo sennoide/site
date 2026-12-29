@@ -1,9 +1,8 @@
 ---
-release: "i-really-made-an-effort"
-trackIndex: 1
-title: "Hive Mind"
-instrumental: true
+release: i-really-made-an-effort
+track: 2
 ---
+
 ## Hive Mind
 #### Instrumental
 ---

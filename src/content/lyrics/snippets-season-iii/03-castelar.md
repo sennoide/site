@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 2
-title: "Castelar"
-instrumental: false
+release: snippets-season-iii
+track: 3
 ---
+
 ## Castelar
 ### Letra
 #### Verso

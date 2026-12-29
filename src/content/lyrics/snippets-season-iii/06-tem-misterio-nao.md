@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 5
-title: "Tem Mistério Não"
-instrumental: false
+release: snippets-season-iii
+track: 6
 ---
+
 ## Tem Mistério Não
 ### Letra
 #### Verso

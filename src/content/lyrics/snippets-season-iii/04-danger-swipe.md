@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 3
-title: "Danger Swipe"
-instrumental: false
+release: snippets-season-iii
+track: 4
 ---
+
 ## Danger Swipe
 ### Letra
 #### Verso

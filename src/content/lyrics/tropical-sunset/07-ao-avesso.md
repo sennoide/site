@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 6
-title: "Ao Avesso"
-instrumental: false
+release: tropical-sunset
+track: 7
 ---
+
 ## Ao Avesso
 ### Letra
 #### Refrão

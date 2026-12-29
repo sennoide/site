@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 6
-title: "In a Timely Manner"
-instrumental: false
+release: snippets-season-iii
+track: 7
 ---
+
 ## In a Timely Manner
 ### Letra
 #### Verso

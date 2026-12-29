@@ -1,9 +1,8 @@
 ---
-release: "radio-cuts"
-trackIndex: 2
-title: "Vê, Que Arretado II"
-instrumental: false
+release: radio-cuts
+track: 3
 ---
+
 ## Vê, Que Arretado II
 ### Letra
 #### Verso

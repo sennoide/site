@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 24
-title: "Pukeko Porter (no flute)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 25
 ---
+
 ## Pukeko Porter (no flute)
 #### Instrumental
 ---

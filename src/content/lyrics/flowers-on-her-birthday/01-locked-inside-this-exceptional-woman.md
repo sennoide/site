@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday"
-trackIndex: 0
-title: "Locked Inside This Exceptional Woman"
-instrumental: true
+release: flowers-on-her-birthday
+track: 1
 ---
+
 ## Locked Inside This Exceptional Woman
 #### Instrumental
 ---

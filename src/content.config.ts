@@ -72,17 +72,6 @@ const releases = defineCollection({
   }),
 });
 
-
-const lyrics = defineCollection({
-  loader: glob({ pattern: ['**/*.md', '!README.md'], base: './src/content/lyrics' }),
-  schema: z.object({
-    release: z.string(),
-    trackIndex: z.number().int().nonnegative(),
-    title: z.string(),
-    instrumental: z.boolean().default(false),
-  }),
-});
-
 const journal = defineCollection({
   loader: glob({ pattern: ['**/*.md', '!README.md'], base: './src/content/journal' }),
   schema: z.object({
@@ -137,6 +126,22 @@ const comments = defineCollection({
   }),
 });
 
-export const collections = { releases, lyrics, journal, videos, comments };
+// Lyrics are their own collection — one Markdown file per track, nested under
+// a folder named after the release slug (e.g. `let-there-be-brog/01-anne.md`).
+// That keeps the original lyric sheets (sections, instrumental markers, and
+// the "Ficha Técnica" credits) as plain markup, separate from the release
+// frontmatter, while `release` + `track` tie each lyric file to the exact
+// track (and therefore audio + artwork) on the Músicas side.
+const lyrics = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lyrics' }),
+  schema: z.object({
+    /** Slug of the release in `src/content/releases/` this track belongs to. */
+    release: z.string(),
+    /** 1-based track position within that release's `tracks` list. */
+    track: z.number().int().min(1),
+  }),
+});
+
+export const collections = { releases, journal, videos, comments, lyrics };
 export const RELEASE_TYPES = releaseTypes;
 export const VIDEO_KINDS = videoKinds;

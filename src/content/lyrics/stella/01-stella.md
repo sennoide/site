@@ -1,9 +1,8 @@
 ---
-release: "stella"
-trackIndex: 0
-title: "Stella"
-instrumental: false
+release: stella
+track: 1
 ---
+
 ## Stella
 ### Letra
 #### Verso

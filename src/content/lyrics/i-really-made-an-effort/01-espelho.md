@@ -1,9 +1,8 @@
 ---
-release: "i-really-made-an-effort"
-trackIndex: 0
-title: "Espelho"
-instrumental: false
+release: i-really-made-an-effort
+track: 1
 ---
+
 ## Espelho
 ### Letra
 #### Verso

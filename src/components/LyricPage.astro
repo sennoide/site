@@ -1,0 +1,376 @@
+---
+// Shared lyric-page template, rendered by src/pages/letras/[...slug].astro
+// (pt) and src/pages/en/letras/[...slug].astro (en). One page per track:
+// album artwork, a simplified single-song player, the lyric text in a
+// larger reading size, and the Ficha Técnica from the original lyric sheet.
+
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SineDivider from './SineDivider.astro';
+import LyricPlayer from './player/LyricPlayer.astro';
+import { getLangFromUrl, useTranslations, type Lang, type UiKey } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+import { releaseHref } from '../lib/releases';
+import {
+  getLyricNeighbors,
+  getLyricsForRelease,
+  lyricHref,
+  lyricLabel,
+  lyricsIndexHref,
+  parseLyricBody,
+  splitCreditLine,
+} from '../lib/lyrics';
+
+interface Props {
+  lyric: CollectionEntry<'lyrics'>;
+  release: CollectionEntry<'releases'>;
+}
+
+const { lyric, release } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const trackIndex = lyric.data.track - 1;
+const track = release.data.tracks[trackIndex];
+if (!track) {
+  throw new Error(`Lyric ${lyric.id} points at missing track ${lyric.data.track} of ${release.id}`);
+}
+
+const parsed = parseLyricBody(lyric.body ?? '');
+const typeLabel = t(`release.type.${release.data.type}` as UiKey);
+const coverAlt = release.data.coverAlt
+  ? release.data.coverAlt[lang as Lang] ?? release.data.coverAlt.pt
+  : release.data.title;
+
+const albumLyrics = await getLyricsForRelease(release.id);
+const { prev, next } = getLyricNeighbors(albumLyrics, lyric.id);
+
+const backHref = lyricsIndexHref(lang);
+const albumHref = releaseHref(lang, release.id);
+const description = `${track.title} — ${release.data.title}. ${t('lyrics.short')}.`;
+const trackPosition = `${String(trackIndex + 1).padStart(2, '0')} / ${String(release.data.tracks.length).padStart(2, '0')}`;
+---
+
+<BaseLayout title={`${track.title} — ${release.data.title}`} description={description}>
+  <article class="container-page lyric-page">
+    <a href={backHref} class="back-link">← {t('lyrics.back')}</a>
+
+    <header class="lyric-header">
+      <a href={albumHref} class="lyric-cover-link" aria-label={`${t('lyrics.album')}: ${release.data.title}`}>
+        <img
+          src={withBase(release.data.cover)}
+          alt={coverAlt}
+          class="lyric-cover"
+          width="360"
+          height="360"
+        />
+      </a>
+
+      <div class="lyric-info">
+        <p class="kicker">{typeLabel} · {release.data.year}</p>
+        <h1>{track.title}</h1>
+        <p class="lyric-meta">
+          <a href={albumHref} class="lyric-album-link">{release.data.title}</a>
+          <span aria-hidden="true">·</span>
+          <span>{t('lyrics.track')} {trackPosition}</span>
+        </p>
+
+        <div class="lyric-player-wrap">
+          <LyricPlayer track={track} releaseTitle={release.data.title} cover={release.data.cover} />
+        </div>
+      </div>
+    </header>
+
+    <section class="lyric-text" aria-label={t('lyrics.short')}>
+      {
+        parsed.instrumental ? (
+          <div class="instrumental-note">
+            <p class="kicker">{t('lyrics.instrumental')}</p>
+            <p class="instrumental-copy">{t('lyrics.instrumentalNotice')}</p>
+          </div>
+        ) : (
+          parsed.sections.map((section) => (
+            <div class="lyric-section">
+              {section.label && <h2 class="lyric-section-label">{lyricLabel(section.label, lang)}</h2>}
+              {section.stanzas.map((stanza) => (
+                <p class="stanza">
+                  {stanza.lines.map((line, lineIndex) => (
+                    <>
+                      {lineIndex > 0 && <br />}
+                      {line}
+                    </>
+                  ))}
+                </p>
+              ))}
+            </div>
+          ))
+        )
+      }
+    </section>
+
+    {
+      parsed.credits.length > 0 && (
+        <section class="lyric-credits">
+          <h2 class="kicker credits-title">{t('lyrics.credits')}</h2>
+          <div class="credits-grid">
+            {parsed.credits.map((group) => (
+              <div class="credits-group">
+                <h3 class="credits-group-title">{lyricLabel(group.label, lang)}</h3>
+                <ul class="credits-list">
+                  {group.lines.map((line) => {
+                    const credit = splitCreditLine(line);
+                    return (
+                      <li>
+                        {credit ? (
+                          <>
+                            <span class="credit-name">{credit.name}</span>: {credit.role}
+                          </>
+                        ) : (
+                          line
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+
+  <SineDivider />
+
+  <nav class="container-page lyric-nav" aria-label={`${t('lyrics.prev')} / ${t('lyrics.next')}`}>
+    {
+      prev ? (
+        <a href={lyricHref(lang, prev)} class="lyric-nav-link">
+          <span class="kicker">← {t('lyrics.prev')}</span>
+          <span class="lyric-nav-title">{release.data.tracks[prev.data.track - 1]?.title}</span>
+        </a>
+      ) : (
+        <span class="lyric-nav-link is-disabled" />
+      )
+    }
+    {
+      next ? (
+        <a href={lyricHref(lang, next)} class="lyric-nav-link lyric-nav-link-next">
+          <span class="kicker">{t('lyrics.next')} →</span>
+          <span class="lyric-nav-title">{release.data.tracks[next.data.track - 1]?.title}</span>
+        </a>
+      ) : (
+        <span class="lyric-nav-link is-disabled" />
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .lyric-page {
+    padding-block: 2.5rem 3rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    margin-bottom: 1.75rem;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .lyric-header {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 720px) {
+    .lyric-header {
+      grid-template-columns: 280px minmax(0, 1fr);
+      align-items: start;
+      gap: 2.5rem;
+    }
+  }
+
+  .lyric-cover-link {
+    display: block;
+    max-width: 320px;
+  }
+
+  .lyric-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .lyric-cover-link:hover .lyric-cover {
+    transform: scale(1.015);
+  }
+
+  .lyric-info h1 {
+    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+    margin-block: 0.4rem 0.75rem;
+  }
+
+  .lyric-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .lyric-album-link {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .lyric-album-link:hover {
+    text-decoration: underline;
+  }
+
+  .lyric-player-wrap {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+  }
+
+  .lyric-text {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border);
+    max-width: 42rem;
+  }
+
+  .lyric-section + .lyric-section {
+    margin-top: 2.25rem;
+  }
+
+  .lyric-section-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.7rem;
+  }
+
+  .stanza {
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    line-height: 1.85;
+    color: var(--color-text);
+    margin: 0 0 1.35rem;
+  }
+
+  .stanza:last-child {
+    margin-bottom: 0;
+  }
+
+  .instrumental-note .kicker {
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .instrumental-copy {
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .lyric-credits {
+    margin-top: 3.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    max-width: 42rem;
+  }
+
+  .credits-title {
+    margin-bottom: 1.25rem;
+  }
+
+  .credits-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 560px) {
+    .credits-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .credits-group-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 0.6rem;
+  }
+
+  .credits-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .credit-name {
+    color: var(--color-text);
+  }
+
+  .lyric-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-block: 3rem;
+  }
+
+  .lyric-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    min-height: 4.5rem;
+    transition: border-color 0.15s ease;
+  }
+
+  .lyric-nav-link:not(.is-disabled):hover {
+    border-color: var(--color-accent);
+  }
+
+  .lyric-nav-link-next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .lyric-nav-title {
+    color: var(--color-text);
+  }
+
+  .lyric-nav-link.is-disabled {
+    border-style: dashed;
+    opacity: 0.4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyric-cover {
+      transition: none;
+    }
+  }
+</style>

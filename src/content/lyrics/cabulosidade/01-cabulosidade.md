@@ -1,9 +1,8 @@
 ---
-release: "cabulosidade"
-trackIndex: 0
-title: "Cabulosidade"
-instrumental: true
+release: cabulosidade
+track: 1
 ---
+
 ## Cabulosidade
 ### Letra
 #### Verso

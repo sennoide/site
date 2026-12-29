@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 3
-title: "Me Dá Chanin"
-instrumental: false
+release: tropical-sunset
+track: 4
 ---
+
 ## Me Dá Chanin
 ### Letra
 #### Verso

@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 4
-title: "Pukeko Porter"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 5
 ---
+
 ## Pukeko Porter
 #### Instrumental
 ---

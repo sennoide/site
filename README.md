@@ -140,6 +140,37 @@ Videos are their own collection (`src/content/videos/`), schema also in
 self-hosting and third-party embeds are both first-class without picking
 one up front.
 
+Lyrics are their own collection (`src/content/lyrics/`) as well — one
+Markdown file per track, nested under a folder named after its release
+slug, with just `release` and `track` (1-based index into that release's
+`tracks`) in frontmatter:
+
+```md
+---
+release: let-there-be-brog
+track: 1
+---
+
+## Anne
+### Letra
+#### Pré-verso
+...
+
+---
+### Ficha Técnica
+#### Criação:
+Ayrton Farias: Composição e arranjo
+```
+
+The body is the lyric sheet as written — `####` headings become styled
+section labels, and the part after the `---` becomes the **Ficha Técnica**
+credits block (or simply `#### Instrumental` with no lines for
+instrumental tracks). `src/lib/lyrics.ts` parses all of it; lyric text is
+shown as-is in its original language on both `/letras/...` and
+`/en/letras/...` pages, while only the surrounding section labels and UI
+strings are translated. The **Letras** index (`/letras`, `/en/letras`)
+groups every release that has lyric files into an album-by-album gallery.
+
 **The audio, artwork, and video under `public/*/placeholder/` are
 placeholders**, not real Sennóide material — synthesized sine-wave clips,
 generated SVG covers, and a generated waveform-visualizer render (see next
@@ -228,11 +259,13 @@ src/
   components/
     Nav, Footer, SineDivider, EmptyState, ReleaseCard, VideoCard
     HomePage, MusicIndex, ReleasePage, JournalPage, VideosIndex, VideoPage,
-    CommentsPage   ← shared pt/en page templates
-    player/   ReleasePlayer.astro + releasePlayer.client.ts
+    CommentsPage, LetrasIndex, LyricPage   ← shared pt/en page templates
+    player/   ReleasePlayer.astro + releasePlayer.client.ts,
+              LyricPlayer.astro + lyricPlayer.client.ts
   layouts/      BaseLayout.astro — every page renders through this
   pages/        pt pages at the root, en/ pages mirror them 1:1
                 music/[slug].astro + en/music/[slug].astro — release pages
+                letras.astro + letras/[...slug].astro + en/letras/... — lyric gallery/pages
                 videos/[slug].astro + en/videos/[slug].astro — video pages
                 rss.xml.ts + en/rss.xml.ts — feed endpoints, not pages
   lib/
@@ -241,9 +274,10 @@ src/
     journal.ts    sort/group helpers for the journal collection
     videos.ts     sort/cross-link helpers for the videos collection
     comments.ts   sort helper for the comments collection
+    lyrics.ts     lyric-sheet parser + lyric lookup helpers
     player/       engine.ts, waveform.ts, mediaSession.ts
-  content/      releases/ journal/ videos/ comments/ — Markdown + frontmatter, see Content model
-  content.config.ts   Zod schemas for the four collections
+  content/      releases/ journal/ videos/ comments/ lyrics/ — Markdown + frontmatter, see Content model
+  content.config.ts   Zod schemas for the five collections
   styles/       global.css — tokens, fonts, base styles
 scripts/        placeholder audio/artwork/video generators
 ```
@@ -290,3 +324,7 @@ before deploying:
   **Comments** below), replacing the old `Links` stub, which had nowhere
   to point yet anyway. Deliberately **not** doing per-release accent
   colors or a light theme — one dark theme, on brand, is the whole point.
+- **Phase 5 — Letras** ✅: lyric-sheet collection for every track, an
+  album-by-album lyric gallery (`/letras`, `/en/letras`), per-track lyric
+  pages with artwork, a single-song player, large-type lyric sections and
+  Ficha Técnica credits; release pages link to their album's lyrics.

@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 12
-title: "You Never Know When You're Going To Get Attacked (take 2)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 13
 ---
+
 ## You Never Know When You're Going to Get Attacked
 #### Instrumental
 ---

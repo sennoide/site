@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 26
-title: "Stole My Heart (no flute)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 27
 ---
+
 ## Stole my Heart (no flute)
 #### Instrumental
 ---

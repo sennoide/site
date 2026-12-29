@@ -1,0 +1,188 @@
+---
+// Simplified single-song player for lyric pages: play/pause, click/keyboard
+// seek on the waveform, and elapsed/total time — no queue, tracklist, shuffle
+// or repeat. It reuses the same AudioEngine + WaveformView + Media Session
+// modules as the full release player, so playback behaves identically.
+
+import playIcon from 'lucide-static/icons/play.svg?raw';
+import pauseIcon from 'lucide-static/icons/pause.svg?raw';
+import loaderIcon from 'lucide-static/icons/loader.svg?raw';
+import { getLangFromUrl, useTranslations } from '../../lib/i18n';
+import { withBase } from '../../lib/paths';
+
+export interface LyricPlayerTrack {
+  title: string;
+  duration?: number;
+  audio: {
+    src: string;
+  };
+}
+
+interface Props {
+  track: LyricPlayerTrack;
+  releaseTitle: string;
+  cover: string;
+}
+
+const { track, releaseTitle, cover } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+function formatDuration(seconds?: number) {
+  if (seconds == null) return '--:--';
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60)
+    .toString()
+    .padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+const trackData = {
+  title: track.title,
+  src: withBase(track.audio.src),
+  duration: track.duration,
+};
+---
+
+<section
+  class="lyric-player"
+  data-lyric-player
+  data-track={JSON.stringify(trackData)}
+  data-release-title={releaseTitle}
+  data-cover={withBase(cover)}
+>
+  <button
+    type="button"
+    class="lyric-play"
+    data-playpause
+    data-playing="false"
+    data-loading="false"
+    aria-label={t('player.play')}
+    data-label-play={t('player.play')}
+    data-label-pause={t('player.pause')}
+  >
+    <span class="icon icon-play" set:html={playIcon} />
+    <span class="icon icon-pause" set:html={pauseIcon} />
+    <span class="icon icon-loading" set:html={loaderIcon} />
+  </button>
+
+  <div class="lyric-player-body">
+    <div
+      class="waveform-wrap"
+      data-waveform
+      role="slider"
+      tabindex="0"
+      aria-label={t('player.seek')}
+      aria-valuemin="0"
+      aria-valuemax={track.duration ?? 0}
+      aria-valuenow="0"
+    >
+      <canvas data-waveform-canvas></canvas>
+    </div>
+    <p class="lyric-player-time" data-now-time>{`0:00 / ${formatDuration(track.duration)}`}</p>
+  </div>
+</section>
+
+<script>
+  import { initLyricPlayers } from './lyricPlayer.client';
+  initLyricPlayers();
+</script>
+
+<style>
+  .lyric-player {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background-color: var(--color-surface);
+    padding: 1rem 1.15rem;
+  }
+
+  .lyric-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .lyric-play:hover {
+    opacity: 0.9;
+  }
+
+  .lyric-play .icon {
+    display: none;
+  }
+
+  .lyric-play .icon-play {
+    display: block;
+  }
+
+  .lyric-play[data-playing='true'] .icon-play {
+    display: none;
+  }
+
+  .lyric-play[data-playing='true'] .icon-pause {
+    display: block;
+  }
+
+  .lyric-play[data-loading='true'] .icon-play,
+  .lyric-play[data-loading='true'] .icon-pause {
+    display: none;
+  }
+
+  .lyric-play[data-loading='true'] .icon-loading {
+    display: block;
+    animation: lyric-player-spin 0.9s linear infinite;
+  }
+
+  .lyric-play :global(svg) {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+  }
+
+  @keyframes lyric-player-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .lyric-player-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .waveform-wrap {
+    width: 100%;
+    height: 44px;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    outline-offset: 4px;
+  }
+
+  .waveform-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .lyric-player-time {
+    margin: 0;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+</style>

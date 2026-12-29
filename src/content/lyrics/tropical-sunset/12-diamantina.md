@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 11
-title: "Diamantina"
-instrumental: true
+release: tropical-sunset
+track: 12
 ---
+
 ## Diamantina
 #### Instrumental
 ---

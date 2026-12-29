@@ -1,9 +1,8 @@
 ---
-release: "mira"
-trackIndex: 0
-title: "Mira"
-instrumental: false
+release: mira
+track: 1
 ---
+
 ## Mira
 ### Letra
 #### Verso

@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 1
-title: "O Céu"
-instrumental: false
+release: snippets-season-iii
+track: 2
 ---
+
 ## O Céu
 ### Letra
 #### Verso

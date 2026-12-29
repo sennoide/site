@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday"
-trackIndex: 1
-title: "Having A Muffin, Darling?"
-instrumental: true
+release: flowers-on-her-birthday
+track: 2
 ---
+
 ## Having a Muffin Darling?
 #### Instrumental
 ---

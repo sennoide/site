@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 7
-title: "Momentum"
-instrumental: true
+release: snippets-season-iii
+track: 8
 ---
+
 ## Momentum
 #### Instrumental
 ---

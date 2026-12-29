@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 8
-title: "Greg's Morse Bop"
-instrumental: true
+release: tropical-sunset
+track: 9
 ---
+
 ## Greg's Morse Bop
 #### Instrumental
 ---

@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 9
-title: "Stole My Heart (take 2)"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 10
 ---
+
 ## Stole My Heart (take 2)
 #### Instrumental
 ---

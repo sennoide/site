@@ -1,9 +1,8 @@
 ---
-release: "let-there-be-brog"
-trackIndex: 2
-title: "Vê, Que Arretado"
-instrumental: false
+release: let-there-be-brog
+track: 3
 ---
+
 ## Vê, Que Arretado
 ### Letra
 #### Verso

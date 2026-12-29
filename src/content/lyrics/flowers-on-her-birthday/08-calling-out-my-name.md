@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday"
-trackIndex: 7
-title: "Calling Out My Name"
-instrumental: true
+release: flowers-on-her-birthday
+track: 8
 ---
+
 ## Calling Out My Name
 #### Instrumental
 ---

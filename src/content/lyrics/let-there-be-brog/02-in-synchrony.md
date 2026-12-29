@@ -1,9 +1,8 @@
 ---
-release: "let-there-be-brog"
-trackIndex: 1
-title: "In Synchrony"
-instrumental: false
+release: let-there-be-brog
+track: 2
 ---
+
 ## In Synchrony
 ### Letra
 #### Verso

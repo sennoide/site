@@ -1,9 +1,8 @@
 ---
-release: "fratura"
-trackIndex: 0
-title: "Fratura"
-instrumental: true
+release: fratura
+track: 1
 ---
+
 ## Fratura
 #### Instrumental
 ---

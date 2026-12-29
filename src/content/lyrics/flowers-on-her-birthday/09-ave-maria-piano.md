@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday"
-trackIndex: 8
-title: "Ave Maria (Piano)"
-instrumental: false
+release: flowers-on-her-birthday
+track: 9
 ---
+
 ## Ave Maria (Piano)
 ### Letra
 #### Verso

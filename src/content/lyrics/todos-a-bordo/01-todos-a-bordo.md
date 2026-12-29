@@ -1,9 +1,8 @@
 ---
-release: "todos-a-bordo"
-trackIndex: 0
-title: "Todos a Bordo"
-instrumental: true
+release: todos-a-bordo
+track: 1
 ---
+
 ## Todos a Bordo
 #### Instrumental
 ---

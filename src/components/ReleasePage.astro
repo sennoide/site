@@ -8,8 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SineDivider from './SineDivider.astro';
 import ReleasePlayer from './player/ReleasePlayer.astro';
 import VideoCard from './VideoCard.astro';
-import { getLangFromUrl, useTranslations } from '../lib/i18n';
-import type { Lang, UiKey } from '../lib/i18n';
+import { getLangFromUrl, useTranslations, type Lang, type UiKey } from '../lib/i18n';
 import { withBase } from '../lib/paths';
 import {
   getSortedReleases,
@@ -18,6 +17,7 @@ import {
   releaseHref,
 } from '../lib/releases';
 import { getSortedVideos } from '../lib/videos';
+import { getLyricsForRelease, lyricsIndexHref } from '../lib/lyrics';
 
 interface Props {
   release: CollectionEntry<'releases'>;
@@ -31,6 +31,8 @@ const allReleases = await getSortedReleases();
 const referencedBy = getReferencedBy(allReleases, release.id);
 const relatedOriginals = allReleases.filter((r) => release.data.relatedReleases.includes(r.id));
 const { prev, next } = getChronologicalNeighbors(allReleases, release.id);
+
+const albumLyrics = await getLyricsForRelease(release.id);
 
 const allVideos = await getSortedVideos();
 const relatedVideos = allVideos.filter((v) => release.data.relatedVideos.includes(v.id));
@@ -78,6 +80,14 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
                   <a href={releaseHref(lang, r.id)}>{r.data.title}</a>
                 </>
               ))}
+            </p>
+          )
+        }
+
+        {
+          albumLyrics.length > 0 && (
+            <p class="cross-link">
+              <a href={`${lyricsIndexHref(lang)}#${release.id}`}>{t('lyrics.albumLink')}</a>
             </p>
           )
         }

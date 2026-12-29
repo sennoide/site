@@ -1,9 +1,8 @@
 ---
-release: "busca-vida"
-trackIndex: 0
-title: "Busca Vida"
-instrumental: true
+release: busca-vida
+track: 1
 ---
+
 ## Busca Vida
 #### Instrumental
 ---

@@ -1,9 +1,8 @@
 ---
-release: "snippets-season-iii"
-trackIndex: 10
-title: "No Corre"
-instrumental: false
+release: snippets-season-iii
+track: 11
 ---
+
 ## No Corre
 ### Letra
 #### Verso

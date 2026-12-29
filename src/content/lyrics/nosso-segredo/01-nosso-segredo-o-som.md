@@ -1,9 +1,8 @@
 ---
-release: "nosso-segredo"
-trackIndex: 0
-title: "Nosso Segredo (O Som)"
-instrumental: true
+release: nosso-segredo
+track: 1
 ---
+
 ## Nosso Segredo (O Som)
 ### Letra
 #### Verso

@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 2
-title: "Hey, Mustafá"
-instrumental: false
+release: tropical-sunset
+track: 3
 ---
+
 ## Hey, Mustafá
 ### Letra
 #### Verso

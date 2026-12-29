@@ -1,9 +1,8 @@
 ---
-release: "mangrove-business"
-trackIndex: 1
-title: "Just Hear Me Out"
-instrumental: false
+release: mangrove-business
+track: 2
 ---
+
 ## Just Hear Me Out
 ### Letra
 #### Verso

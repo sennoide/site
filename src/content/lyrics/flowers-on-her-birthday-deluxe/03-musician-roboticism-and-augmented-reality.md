@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday-deluxe"
-trackIndex: 2
-title: "Musician, Roboticism, And Augmented Reality"
-instrumental: true
+release: flowers-on-her-birthday-deluxe
+track: 3
 ---
+
 ## Musician, Roboticism and Augmented Reality
 #### Instrumental
 ---

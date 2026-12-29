@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 7
-title: "Flex The Magic"
-instrumental: true
+release: tropical-sunset
+track: 8
 ---
+
 ## Flex The Magic
 #### Instrumental
 ---

@@ -1,9 +1,8 @@
 ---
-release: "flowers-on-her-birthday"
-trackIndex: 9
-title: "Ave Maria (Harp)"
-instrumental: false
+release: flowers-on-her-birthday
+track: 10
 ---
+
 ## Ave Maria (Harp)
 ### Letra
 #### Verso

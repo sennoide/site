@@ -1,9 +1,8 @@
 ---
-release: "radio-cuts"
-trackIndex: 0
-title: "Anne II"
-instrumental: false
+release: radio-cuts
+track: 1
 ---
+
 ## Anne II
 ### Letra
 #### Pré-verso

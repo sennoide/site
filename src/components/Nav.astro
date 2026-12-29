@@ -10,7 +10,7 @@ const prefix = lang === 'en' ? '/en' : '';
 
 const links = [
   { href: withBase(`${prefix}/music`), label: t('nav.music') },
-  { href: withBase(lang === 'en' ? '/en/lyrics' : '/letras'), label: t('nav.lyrics') },
+  { href: withBase(`${prefix}/letras`), label: t('nav.lyrics') },
   { href: withBase(`${prefix}/videos`), label: t('nav.videos') },
   { href: withBase(`${prefix}/journal`), label: t('nav.journal') },
   { href: withBase(`${prefix}/about`), label: t('nav.about') },
@@ -24,8 +24,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isActive(href: string) {
   const normalized = href.replace(/\/$/, '') || '/';
-  const isLyricsSection = /\/(letras|lyrics)$/.test(normalized);
-  return currentPath === normalized || (isLyricsSection && currentPath.startsWith(`${normalized}/`));
+  return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
 }
 ---
 

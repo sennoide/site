@@ -1,9 +1,8 @@
 ---
-release: "mangrove-business"
-trackIndex: 0
-title: "Plataforma Antissocial de TV"
-instrumental: false
+release: mangrove-business
+track: 1
 ---
+
 ## Plataforma Antissocial de TV
 ### Letra
 #### Verso

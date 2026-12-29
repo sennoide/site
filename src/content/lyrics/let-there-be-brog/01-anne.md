@@ -1,9 +1,8 @@
 ---
-release: "let-there-be-brog"
-trackIndex: 0
-title: "Anne"
-instrumental: false
+release: let-there-be-brog
+track: 1
 ---
+
 ## Anne
 ### Letra
 #### Pré-verso

@@ -1,9 +1,8 @@
 ---
-release: "tropical-sunset"
-trackIndex: 5
-title: "Pollux"
-instrumental: true
+release: tropical-sunset
+track: 6
 ---
+
 ## Pollux
 #### Instrumental
 ---
