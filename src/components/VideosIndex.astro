@@ -16,10 +16,14 @@ const videos = await getSortedVideos();
 const yearGroups = groupVideosByYear(videos);
 ---
 
-<BaseLayout title={t('videos.title')} description={t('site.description')}>
-  <section class="container-page videos-hero">
+<BaseLayout title={t('videos.title')} description={t('videos.intro')}>
+  <section class="container-page page-hero">
     <p class="kicker">{t('nav.videos')}</p>
     <h1>{t('videos.title')}</h1>
+    <div class="hero-row">
+      <p class="intro">{t('videos.intro')}</p>
+      <p class="kicker hero-count">{videos.length} {t('home.stat.videos')}</p>
+    </div>
   </section>
 
   <section class="container-page videos-grid-section">
@@ -29,7 +33,11 @@ const yearGroups = groupVideosByYear(videos);
       ) : (
         yearGroups.map((group) => (
           <div class="year-group">
-            <h2 class="kicker year-label">{group.year}</h2>
+            <div class="year-head">
+              <h2 class="year-label">{group.year}</h2>
+              <span class="year-rule" aria-hidden="true" />
+              <span class="year-count">{group.videos.length}</span>
+            </div>
             <div class="video-grid">
               {group.videos.map((video) => (
                 <VideoCard video={video} lang={lang} />
@@ -43,25 +51,27 @@ const yearGroups = groupVideosByYear(videos);
 </BaseLayout>
 
 <style>
-  .videos-hero {
-    padding-block: 3rem 2rem;
+  .hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
   }
 
-  .videos-hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-block: 0.4rem 0;
+  .hero-row .intro {
+    flex: 1 1 26rem;
+  }
+
+  .hero-count {
+    white-space: nowrap;
   }
 
   .videos-grid-section {
     padding-block: 1rem 4rem;
     display: flex;
     flex-direction: column;
-    gap: 2.75rem;
-  }
-
-  .year-label {
-    margin-bottom: 1.25rem;
-    font-size: 0.85rem;
+    gap: 3rem;
   }
 
   .video-grid {
@@ -70,15 +80,15 @@ const yearGroups = groupVideosByYear(videos);
     gap: 2rem 1.5rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 600px) {
     .video-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 960px) {
     .video-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

@@ -26,29 +26,42 @@ export const ui = {
 
     'nav.music': 'Música',
     'nav.lyrics': 'Letras',
+    'nav.photos': 'Fotos',
     'nav.videos': 'Vídeos',
     'nav.journal': 'Diário',
     'nav.about': 'Sobre',
     'nav.comments': 'Comentários',
     'nav.menu.open': 'Abrir menu',
     'nav.menu.close': 'Fechar menu',
+    'nav.skip': 'Pular para o conteúdo',
     'nav.language.switchTo': 'EN',
     'nav.language.current': 'Português',
+
+    'common.viewAll': 'Ver tudo',
 
     'home.kicker': 'Brasil · Desde 2021',
     'home.lead':
       'Composições, arranjos e vídeos feitos por conta própria, hospedados por conta própria.',
     'home.cta': 'Ouvir os novos arranjos',
+    'home.ctaPhotos': 'Ver fotos',
     'home.aiNote':
       'Novas versões de músicas antigas, reimaginadas com ferramentas de IA.',
+    'home.stat.releases': 'lançamentos',
+    'home.stat.photos': 'fotos',
+    'home.stat.videos': 'vídeos',
+    'home.collageLabel': 'Estúdio · 2022',
 
     'section.releases.label': 'Últimos lançamentos',
     'section.releases.empty':
       'O arquivo está sendo montado. Os primeiros lançamentos aparecem aqui em breve.',
+    'section.photos.label': 'Fotos',
+    'section.photos.cta': 'Ver todas as fotos',
     'section.videos.label': 'Vídeos em destaque',
     'section.videos.empty':
       'Os vídeos — ao vivo, caseiros e visualizers — vão aparecer aqui em breve.',
     'section.journal.label': 'Diário',
+    'journal.intro':
+      'Atualizações curtas sobre o que está sendo feito, à medida que acontece.',
     'section.journal.empty':
       'Atualizações curtas sobre o que está sendo feito vão aparecer aqui.',
     'section.about.label': 'Sobre',
@@ -101,6 +114,8 @@ export const ui = {
     'release.relatedVideos': 'Vídeos relacionados',
 
     'music.title': 'Música',
+    'music.intro':
+      'Todos os lançamentos, dos primeiros singles aos rearranjos mais recentes.',
     'music.aiSection': 'Rearranjos com IA',
     'music.aiSectionNote':
       'Composições anteriores de Sennóide, reimaginadas com ferramentas de orquestração e arranjo assistidas por IA. As composições originais continuam inteiramente autorais.',
@@ -123,7 +138,23 @@ export const ui = {
     'lyrics.prev': 'Faixa anterior',
     'lyrics.next': 'Próxima faixa',
 
+    'photos.title': 'Fotos',
+    'photos.intro': 'Registros do estúdio e do palco — sessões de gravação, ensaios e shows.',
+    'photos.summary': 'fotos',
+    'photos.empty': 'Nenhuma foto por aqui ainda.',
+    'photos.filter.label': 'Filtrar fotos',
+    'photos.filter.all': 'Todas',
+    'photos.filter.estudio': 'Estúdio',
+    'photos.filter.palco': 'Palco',
+    'photos.open': 'Ampliar foto',
+    'photos.dialog': 'Visualizador de fotos',
+    'photos.close': 'Fechar',
+    'photos.prev': 'Foto anterior',
+    'photos.next': 'Próxima foto',
+
     'videos.title': 'Vídeos',
+    'videos.intro':
+      'Videoclipes, registros ao vivo e visualizers — tudo feito em casa.',
     'videos.empty': 'Nenhum vídeo por aqui ainda.',
     'video.watch': 'Assistir',
     'video.back': 'Voltar para Vídeos',
@@ -136,6 +167,9 @@ export const ui = {
 
     'footer.selfHosted': 'Música original. Sem streaming, sem anúncios, sem rastreamento.',
     'footer.rights': 'Todos os direitos reservados.',
+    'footer.nav': 'Navegação do rodapé',
+
+    'about.portraitAlt': 'Retrato do artista sorrindo, de camisa vinho, contra uma parede cinza.',
 
     '404.title': 'Página não encontrada',
     '404.body': 'Essa página não existe, ou ainda não foi construída.',
@@ -148,29 +182,42 @@ export const ui = {
 
     'nav.music': 'Music',
     'nav.lyrics': 'Lyrics',
+    'nav.photos': 'Photos',
     'nav.videos': 'Videos',
     'nav.journal': 'Journal',
     'nav.about': 'About',
     'nav.comments': 'Comments',
     'nav.menu.open': 'Open menu',
     'nav.menu.close': 'Close menu',
+    'nav.skip': 'Skip to content',
     'nav.language.switchTo': 'PT',
     'nav.language.current': 'English',
+
+    'common.viewAll': 'View all',
 
     'home.kicker': 'Brazil · Since 2021',
     'home.lead':
       'Self-written, self-recorded, self-hosted — songs, arrangements, and video.',
     'home.cta': 'Listen to the new arrangements',
+    'home.ctaPhotos': 'See photos',
     'home.aiNote':
       'New versions of older songs, reinterpreted with AI-assisted tools.',
+    'home.stat.releases': 'releases',
+    'home.stat.photos': 'photos',
+    'home.stat.videos': 'videos',
+    'home.collageLabel': 'Studio · 2022',
 
     'section.releases.label': 'Latest releases',
     'section.releases.empty':
       'The archive is still being built. The first releases will land here soon.',
+    'section.photos.label': 'Photos',
+    'section.photos.cta': 'View all photos',
     'section.videos.label': 'Featured videos',
     'section.videos.empty':
       'Live footage, DIY videos, and visualizers will show up here soon.',
     'section.journal.label': 'Journal',
+    'journal.intro':
+      'Short updates on what\u2019s being worked on, as it happens.',
     'section.journal.empty':
       'Short updates on what\u2019s being worked on will appear here.',
     'section.about.label': 'About',
@@ -223,6 +270,8 @@ export const ui = {
     'release.relatedVideos': 'Related videos',
 
     'music.title': 'Music',
+    'music.intro':
+      'Every release, from the first singles to the latest arrangements.',
     'music.aiSection': 'AI Arrangements',
     'music.aiSectionNote':
       'Earlier Sennóide compositions, reimagined with AI-assisted orchestration and arrangement tools. The original compositions remain entirely mine.',
@@ -245,7 +294,23 @@ export const ui = {
     'lyrics.prev': 'Previous track',
     'lyrics.next': 'Next track',
 
+    'photos.title': 'Photos',
+    'photos.intro': 'Records from the studio and the stage — recording sessions, rehearsals, and shows.',
+    'photos.summary': 'photos',
+    'photos.empty': 'No photos here yet.',
+    'photos.filter.label': 'Filter photos',
+    'photos.filter.all': 'All',
+    'photos.filter.estudio': 'Studio',
+    'photos.filter.palco': 'Stage',
+    'photos.open': 'Enlarge photo',
+    'photos.dialog': 'Photo viewer',
+    'photos.close': 'Close',
+    'photos.prev': 'Previous photo',
+    'photos.next': 'Next photo',
+
     'videos.title': 'Videos',
+    'videos.intro':
+      'Music videos, live footage, and visualizers — all made at home.',
     'videos.empty': 'Nothing here yet.',
     'video.watch': 'Watch',
     'video.back': 'Back to Videos',
@@ -258,6 +323,9 @@ export const ui = {
 
     'footer.selfHosted': 'Original music. No streaming, no ads, no tracking.',
     'footer.rights': 'All rights reserved.',
+    'footer.nav': 'Footer navigation',
+
+    'about.portraitAlt': 'Portrait of the artist smiling, in a maroon shirt, against a gray wall.',
 
     '404.title': 'Page not found',
     '404.body': 'This page doesn\u2019t exist yet, or hasn\u2019t been built.',

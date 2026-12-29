@@ -14,27 +14,46 @@
   bg-surface, border-border, text-accent, bg-accent, font-display, etc.)
 */
 :root {
-  --color-bg: #0f0e14;
-  --color-surface: #19161f;
-  --color-text: #f4f3f7;
-  --color-muted: #9c97aa;
-  --color-border: #2d2a37;
-  --color-accent: #9e7dfa;
+  --color-bg: #0b0a10;
+  --color-bg-soft: #100e18;
+  --color-surface: #16131f;
+  --color-surface-2: #1c1829;
+  --color-text: #f5f2fa;
+  --color-muted: #a29bb2;
+  --color-border: #2a2539;
+  --color-border-strong: #3d3657;
+  --color-accent: #a88bfa;
+  --color-accent-strong: #8d6bf3;
+  --color-accent-soft: rgba(168, 139, 250, 0.14);
+  --color-accent-contrast: #0b0a10;
+  --color-warm: #ffb27a;
+  --gradient-accent: linear-gradient(120deg, #c0a8ff 0%, #9d7bfa 45%, #f18fbd 100%);
+  --gradient-surface: linear-gradient(155deg, #1d1929 0%, #14111d 100%);
+  --shadow-soft: 0 30px 60px -32px rgba(0, 0, 0, 0.85);
+  --shadow-cover: 0 24px 50px -22px rgba(0, 0, 0, 0.75);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
 }
 
 @theme {
-  --color-bg: #0f0e14;
-  --color-surface: #19161f;
-  --color-text: #f4f3f7;
-  --color-muted: #9c97aa;
-  --color-border: #2d2a37;
-  --color-accent: #9e7dfa;
+  --color-bg: #0b0a10;
+  --color-bg-soft: #100e18;
+  --color-surface: #16131f;
+  --color-surface-2: #1c1829;
+  --color-text: #f5f2fa;
+  --color-muted: #a29bb2;
+  --color-border: #2a2539;
+  --color-border-strong: #3d3657;
+  --color-accent: #a88bfa;
+  --color-accent-strong: #8d6bf3;
+  --color-warm: #ffb27a;
 
   --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --container-page: 1200px;
+  --container-page: 1240px;
 }
 
 @layer base {
@@ -45,20 +64,35 @@
   html {
     background-color: var(--color-bg);
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--color-bg);
+    background-image:
+      radial-gradient(1100px 560px at 85% -10%, rgba(168, 139, 250, 0.16), transparent 65%),
+      radial-gradient(820px 520px at -12% 8%, rgba(241, 143, 189, 0.07), transparent 65%);
+    background-repeat: no-repeat;
     color: var(--color-text);
     font-family: var(--font-body);
     font-feature-settings: "ss01" 1;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
     font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 
   ::selection {
@@ -69,6 +103,7 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+    border-radius: 4px;
   }
 
   a {
@@ -89,14 +124,226 @@
     }
   }
 
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
   /* Small caps-ish mono label used above section headings
      (e.g. "LATEST RELEASES", years, catalog numbers). */
   .kicker {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+
+  /* Shared page header used by every inner page (Música, Letras, Fotos…). */
+  .page-hero {
+    padding-block: 4rem 2.5rem;
+  }
+
+  .page-hero .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--color-accent);
+  }
+
+  .page-hero .kicker::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.7;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    margin-block: 0.7rem 1rem;
+  }
+
+  .page-hero .intro {
+    color: var(--color-muted);
+    max-width: 40rem;
+    line-height: 1.7;
+    font-size: 1.05rem;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .btn .arrow {
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    box-shadow: 0 14px 34px -14px rgba(168, 139, 250, 0.75);
+  }
+
+  .btn-primary:hover {
+    background-color: #bba2ff;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Inline "Ver tudo →" style links */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .link-arrow .arrow {
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+
+  .link-arrow:hover {
+    color: #c9b6ff;
+  }
+
+  .link-arrow:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.15s ease, gap 0.15s ease;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+    gap: 0.6rem;
+  }
+
+  /* Section header row: kicker + title on the left, "Ver tudo" on the right */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-head .kicker {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  /* Year group header on timeline pages (Música, Vídeos, Diário) */
+  .year-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .year-label {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .year-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-border-strong), transparent);
+  }
+
+  .year-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+
+  /* Elevated panel used for featured blocks, about card, credits, etc. */
+  .panel {
+    background: var(--gradient-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
   }
 }
 

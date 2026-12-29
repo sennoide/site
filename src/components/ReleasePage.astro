@@ -50,47 +50,51 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
     <a href={musicHref} class="back-link">← {t('release.back')}</a>
 
     <div class="hero-grid">
-      <img src={withBase(release.data.cover)} alt={coverAlt} class="hero-cover" width="480" height="480" />
+      <div class="hero-cover-wrap">
+        <img src={withBase(release.data.cover)} alt={coverAlt} class="hero-cover" width="480" height="480" />
+      </div>
       <div class="hero-meta">
-        <p class="kicker">{typeLabel} · {release.data.year}</p>
+        <p class="kicker hero-kicker">{typeLabel} · {release.data.year}</p>
         <h1>{release.data.title}</h1>
         <p class="hero-description">{description}</p>
 
-        {
-          relatedOriginals.length > 0 && (
-            <p class="cross-link">
-              {t('player.relatedOriginal')}{' '}
-              {relatedOriginals.map((r, i) => (
-                <>
-                  {i > 0 && ', '}
-                  <a href={releaseHref(lang, r.id)}>{r.data.title}</a>
-                </>
-              ))}
-            </p>
-          )
-        }
+        <div class="cross-links">
+          {
+            relatedOriginals.length > 0 && (
+              <p class="cross-link">
+                <span class="cross-label">{t('player.relatedOriginal')}</span>{' '}
+                {relatedOriginals.map((r, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={releaseHref(lang, r.id)}>{r.data.title}</a>
+                  </>
+                ))}
+              </p>
+            )
+          }
 
-        {
-          referencedBy.length > 0 && (
-            <p class="cross-link">
-              {t('release.referencedBy')}:{' '}
-              {referencedBy.map((r, i) => (
-                <>
-                  {i > 0 && ', '}
-                  <a href={releaseHref(lang, r.id)}>{r.data.title}</a>
-                </>
-              ))}
-            </p>
-          )
-        }
+          {
+            referencedBy.length > 0 && (
+              <p class="cross-link">
+                <span class="cross-label">{t('release.referencedBy')}</span>{' '}
+                {referencedBy.map((r, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={releaseHref(lang, r.id)}>{r.data.title}</a>
+                  </>
+                ))}
+              </p>
+            )
+          }
 
-        {
-          albumLyrics.length > 0 && (
-            <p class="cross-link">
-              <a href={`${lyricsIndexHref(lang)}#${release.id}`}>{t('lyrics.albumLink')}</a>
-            </p>
-          )
-        }
+          {
+            albumLyrics.length > 0 && (
+              <p class="cross-link">
+                <a href={`${lyricsIndexHref(lang)}#${release.id}`}>{t('lyrics.albumLink')} →</a>
+              </p>
+            )
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -102,14 +106,17 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
   {
     release.data.credits.length > 0 && (
       <section class="container-page credits-section">
-        <h2 class="kicker block-label">{t('player.credits')}</h2>
-        <ul class="credits-list">
-          {release.data.credits.map((c) => (
-            <li>
-              <span class="credit-role">{c.role[lang as Lang] ?? c.role.pt}</span> — {c.name}
-            </li>
-          ))}
-        </ul>
+        <div class="credits-panel panel">
+          <h2 class="kicker block-label">{t('player.credits')}</h2>
+          <ul class="credits-list">
+            {release.data.credits.map((c) => (
+              <li>
+                <span class="credit-role">{c.role[lang as Lang] ?? c.role.pt}</span>
+                <span class="credit-name">{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     )
   }
@@ -117,7 +124,12 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
   {
     relatedVideos.length > 0 && (
       <section class="container-page videos-section">
-        <h2 class="kicker block-label">{t('release.relatedVideos')}</h2>
+        <div class="section-head">
+          <div>
+            <span class="kicker">+</span>
+            <h2>{t('release.relatedVideos')}</h2>
+          </div>
+        </div>
         <div class="related-video-grid">
           {relatedVideos.map((video) => (
             <VideoCard video={video} lang={lang} />
@@ -155,19 +167,11 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
 
 <style>
   .release-hero {
-    padding-block: 2.5rem 3rem;
+    padding-block: 2.5rem 2.5rem;
   }
 
-  .back-link {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--color-muted);
-    text-decoration: none;
+  .release-hero .back-link {
     margin-bottom: 1.75rem;
-  }
-
-  .back-link:hover {
-    color: var(--color-accent);
   }
 
   .hero-grid {
@@ -177,33 +181,71 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
 
   @media (min-width: 720px) {
     .hero-grid {
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px minmax(0, 1fr);
       align-items: start;
-      gap: 2.5rem;
+      gap: 2.75rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  .hero-cover-wrap {
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-cover);
+    max-width: 300px;
+  }
+
+  @media (min-width: 720px) {
+    .hero-cover-wrap {
+      max-width: none;
     }
   }
 
   .hero-cover {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 0.75rem;
     object-fit: cover;
+    display: block;
+  }
+
+  .hero-kicker {
+    color: var(--color-accent);
   }
 
   .hero-meta h1 {
-    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-    margin-block: 0.4rem 1rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-block: 0.55rem 1.1rem;
   }
 
   .hero-description {
-    color: var(--color-muted);
-    line-height: 1.7;
-    max-width: 40rem;
+    color: color-mix(in srgb, var(--color-text) 78%, var(--color-muted));
+    line-height: 1.75;
+    max-width: 42rem;
+  }
+
+  .cross-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 1.35rem;
   }
 
   .cross-link {
-    margin-top: 1rem;
     font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .cross-label {
     color: var(--color-muted);
   }
 
@@ -217,12 +259,17 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
   }
 
   .player-section {
-    padding-block: 1rem 3rem;
+    padding-block: 1rem 2.5rem;
   }
 
   .credits-section {
-    padding-block: 0 3rem;
-    max-width: 32rem;
+    padding-block: 0 2.5rem;
+  }
+
+  .credits-panel {
+    padding: 1.4rem 1.5rem;
+    max-width: 42rem;
+    border-radius: var(--radius-md);
   }
 
   .credits-list {
@@ -231,40 +278,52 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
     font-size: 0.9rem;
     color: var(--color-muted);
+    line-height: 1.5;
+  }
+
+  .credits-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+  }
+
+  .credits-list li .credit-role::after {
+    content: "—";
+    margin-left: 0.5rem;
+    color: var(--color-muted);
+    opacity: 0.6;
   }
 
   .credit-role {
+    color: var(--color-muted);
+  }
+
+  .credit-name {
     color: var(--color-text);
   }
 
   .videos-section {
-    padding-block: 0 3rem;
-  }
-
-  .videos-section .block-label {
-    text-align: center;
+    padding-block: 0.5rem 2.5rem;
   }
 
   .related-video-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem 1.5rem;
-    max-width: 56rem;
-    margin-inline: auto;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 600px) {
     .related-video-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     .related-video-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -278,17 +337,19 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
   .release-nav-link {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.4rem;
     text-decoration: none;
-    padding: 1rem;
+    padding: 1.1rem 1.25rem;
     border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
-    min-height: 4.5rem;
-    transition: border-color 0.15s ease;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+    min-height: 4.75rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .release-nav-link:not(.is-disabled):hover {
     border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
   }
 
   .release-nav-link-next {
@@ -298,10 +359,13 @@ const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
 
   .release-nav-title {
     color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
   }
 
   .release-nav-link.is-disabled {
     border-style: dashed;
+    background: none;
     opacity: 0.4;
   }
 </style>

@@ -16,10 +16,13 @@ import { withBase } from '../lib/paths';
 import { getSortedReleases, releaseHref } from '../lib/releases';
 import { getSortedJournalEntries } from '../lib/journal';
 import { getSortedVideos } from '../lib/videos';
+import { getPhoto, photos, photoSrc } from '../lib/photos';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const musicHref = withBase(lang === 'en' ? '/en/music' : '/music');
+const photosHref = withBase(lang === 'en' ? '/en/fotos' : '/fotos');
+const videosHref = withBase(lang === 'en' ? '/en/videos' : '/videos');
 const aboutHref = withBase(lang === 'en' ? '/en/about' : '/about');
 const journalHref = withBase(lang === 'en' ? '/en/journal' : '/journal');
 
@@ -28,7 +31,8 @@ const releasesDescending = [...releasesAscending].reverse();
 const featuredArrangement = releasesDescending.find((r) => r.data.type === 'ai-arrangement');
 const latestReleases = releasesDescending.slice(0, 4);
 
-const latestVideos = (await getSortedVideos()).slice(0, 3);
+const allVideos = await getSortedVideos();
+const latestVideos = allVideos.slice(0, 3);
 
 const journalEntries = (await getSortedJournalEntries()).slice(0, 4);
 // timeZone: 'UTC' — see the same note in JournalPage.astro.
@@ -43,22 +47,85 @@ const aboutTeaser =
   lang === 'en'
     ? 'Sennóide is an independent solo music project, active since 2021. Original songs, DIY videos, and AI-assisted arrangements — all self-hosted and self-distributed, with no streaming platform in between.'
     : 'Sennóide é um projeto musical solo, independente desde 2021. Composições autorais, vídeos caseiros e rearranjos com IA, tudo hospedado e distribuído por conta própria — sem plataformas de streaming.';
+
+// Imagery: collage in the hero, a five-photo strip in the Fotos section.
+const heroMain = getPhoto('flauta-microfone');
+const heroWide = getPhoto('sessao-estudio');
+const heroSmall = getPhoto('preamp-avalon');
+const stripPhotos = ['guitarra-luz-verde', 'bateria-estudio', 'flauta-microfone', 'mesa-de-som', 'gnose-ao-vivo'].map(
+  (slug) => getPhoto(slug),
+);
 ---
 
 <BaseLayout title="Sennóide">
-  <section class="hero container-page">
-    <p class="kicker">{t('home.kicker')}</p>
-    <h1 class="hero-title">SENNÓIDE</h1>
-    <p class="hero-lead">{t('home.lead')}</p>
-    <a href={musicHref} class="hero-cta">{t('home.cta')} <span aria-hidden="true">→</span></a>
-    <p class="hero-note">{t('home.aiNote')}</p>
+  <section class="hero">
+    <div class="container-page hero-grid">
+      <div class="hero-copy">
+        <p class="kicker hero-kicker"><span class="dot" aria-hidden="true"></span>{t('home.kicker')}</p>
+        <h1 class="hero-title">Sennóide<span class="hero-dot">.</span></h1>
+        <p class="hero-lead">{t('home.lead')}</p>
+
+        <div class="hero-actions">
+          <a href={musicHref} class="btn btn-primary">
+            {t('home.cta')} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href={photosHref} class="btn btn-ghost">{t('home.ctaPhotos')}</a>
+        </div>
+        <p class="hero-note">{t('home.aiNote')}</p>
+
+        <dl class="hero-stats">
+          <div class="stat">
+            <dt>{t('home.stat.releases')}</dt>
+            <dd>{releasesAscending.length}</dd>
+          </div>
+          <div class="stat">
+            <dt>{t('home.stat.photos')}</dt>
+            <dd>{photos.length}</dd>
+          </div>
+          <div class="stat">
+            <dt>{t('home.stat.videos')}</dt>
+            <dd>{allVideos.length}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <figure class="collage-card collage-main">
+          <img
+            src={withBase(photoSrc(heroMain.slug, 800))}
+            alt=""
+            width={heroMain.width}
+            height={heroMain.height}
+            fetchpriority="high"
+          />
+        </figure>
+        <figure class="collage-card collage-wide">
+          <img
+            src={withBase(photoSrc(heroWide.slug, 800))}
+            alt=""
+            width={heroWide.width}
+            height={heroWide.height}
+          />
+        </figure>
+        <figure class="collage-card collage-small">
+          <img
+            src={withBase(photoSrc(heroSmall.slug, 800))}
+            alt=""
+            width={heroSmall.width}
+            height={heroSmall.height}
+          />
+        </figure>
+        <span class="collage-badge kicker">
+          <span class="dot" aria-hidden="true"></span>{t('home.collageLabel')}
+        </span>
+      </div>
+    </div>
   </section>
 
   {
     featuredArrangement && (
-      <section class="container-page block featured-arrangement">
-        <h2 class="kicker block-label">{t('music.aiSection')}</h2>
-        <div class="featured-grid">
+      <section class="container-page block featured-section">
+        <div class="featured-panel panel">
           <a href={releaseHref(lang, featuredArrangement.id)} class="featured-cover-link">
             <img
               src={withBase(featuredArrangement.data.cover)}
@@ -69,8 +136,9 @@ const aboutTeaser =
             />
           </a>
           <div class="featured-body">
+            <p class="kicker">{t('music.aiSection')}</p>
             <a href={releaseHref(lang, featuredArrangement.id)} class="featured-title-link">
-              <h3 class="featured-title">{featuredArrangement.data.title}</h3>
+              <h2 class="featured-title">{featuredArrangement.data.title}</h2>
             </a>
             <ReleasePlayer release={featuredArrangement} />
           </div>
@@ -82,7 +150,15 @@ const aboutTeaser =
   <SineDivider />
 
   <section class="container-page block">
-    <h2 class="kicker block-label">{t('section.releases.label')}</h2>
+    <div class="section-head">
+      <div>
+        <span class="kicker">01</span>
+        <h2>{t('section.releases.label')}</h2>
+      </div>
+      <a href={musicHref} class="link-arrow">
+        {t('common.viewAll')} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
     {
       latestReleases.length === 0 ? (
         <EmptyState message={t('section.releases.empty')} />
@@ -97,7 +173,41 @@ const aboutTeaser =
   </section>
 
   <section class="container-page block">
-    <h2 class="kicker block-label">{t('section.videos.label')}</h2>
+    <div class="section-head">
+      <div>
+        <span class="kicker">02</span>
+        <h2>{t('section.photos.label')}</h2>
+      </div>
+      <a href={photosHref} class="link-arrow">
+        {t('section.photos.cta')} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="photo-strip">
+      {
+        stripPhotos.map((photo) => (
+          <img
+            src={withBase(photoSrc(photo.slug, 800))}
+            alt=""
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-page block">
+    <div class="section-head">
+      <div>
+        <span class="kicker">03</span>
+        <h2>{t('section.videos.label')}</h2>
+      </div>
+      <a href={videosHref} class="link-arrow">
+        {t('common.viewAll')} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
     {
       latestVideos.length === 0 ? (
         <EmptyState message={t('section.videos.empty')} />
@@ -111,138 +221,372 @@ const aboutTeaser =
     }
   </section>
 
-  <section class="container-page block">
-    <h2 class="kicker block-label">{t('section.journal.label')}</h2>
-    {
-      journalEntries.length === 0 ? (
-        <EmptyState message={t('section.journal.empty')} />
-      ) : (
-        <ul class="journal-list">
-          {journalEntries.map((entry) => (
-            <li class="journal-item">
-              <span class="kicker journal-date">{dateFormatter.format(entry.data.date)}</span>
-              <p class="journal-text">{entry.data.entry[lang] ?? entry.data.entry.pt}</p>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <a href={journalHref} class="journal-link">{t('section.about.cta')} <span aria-hidden="true">→</span></a>
-  </section>
-
   <SineDivider />
 
-  <section class="container-page block about-teaser">
-    <h2 class="kicker block-label">{t('section.about.label')}</h2>
-    <p class="about-teaser-text">{aboutTeaser}</p>
-    <a href={aboutHref} class="about-teaser-link">{t('section.about.cta')} <span aria-hidden="true">→</span></a>
+  <section class="container-page block">
+    <div class="split-grid">
+      <div class="journal-col">
+        <div class="section-head">
+          <div>
+            <span class="kicker">04</span>
+            <h2>{t('section.journal.label')}</h2>
+          </div>
+          <a href={journalHref} class="link-arrow">
+            {t('common.viewAll')} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        {
+          journalEntries.length === 0 ? (
+            <EmptyState message={t('section.journal.empty')} />
+          ) : (
+            <ul class="journal-list">
+              {journalEntries.map((entry) => (
+                <li class="journal-item">
+                  <span class="kicker journal-date">{dateFormatter.format(entry.data.date)}</span>
+                  <p class="journal-text">{entry.data.entry[lang] ?? entry.data.entry.pt}</p>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <aside class="about-card panel">
+        <img
+          src={withBase(photoSrc('retrato', 800))}
+          alt={t('about.portraitAlt')}
+          width="756"
+          height="756"
+          loading="lazy"
+          decoding="async"
+          class="about-card-photo"
+        />
+        <div class="about-card-body">
+          <span class="kicker">05</span>
+          <h2>{t('section.about.label')}</h2>
+          <p class="about-teaser-text">{aboutTeaser}</p>
+          <a href={aboutHref} class="link-arrow">
+            {t('section.about.cta')} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
+  /* Hero */
   .hero {
-    padding-block: 4.5rem 3.5rem;
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 980px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hero-kicker .dot,
+  .collage-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+    animation: kicker-pulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes kicker-pulse {
+    50% {
+      box-shadow: 0 0 0 8px transparent;
+    }
   }
 
   .hero-title {
-    font-size: clamp(3rem, 12vw, 6.5rem);
-    line-height: 0.95;
-    margin-block: 0.5rem 1.25rem;
-    letter-spacing: -0.01em;
+    font-size: clamp(3.6rem, 11vw, 7.2rem);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    margin-block: 1rem 1.5rem;
+    padding-right: 0.08em;
+    background: linear-gradient(180deg, #ffffff 25%, #c9b7ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-dot {
+    color: var(--color-accent);
+    -webkit-text-fill-color: var(--color-accent);
   }
 
   .hero-lead {
-    max-width: 34rem;
-    color: var(--color-muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
+    max-width: 33rem;
+    color: color-mix(in srgb, var(--color-text) 74%, var(--color-muted));
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+    line-height: 1.65;
   }
 
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.75rem;
-    padding: 0.85rem 1.4rem;
-    border-radius: 999px;
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    transition: transform 0.15s ease;
-  }
-
-  .hero-cta:hover {
-    transform: translateX(2px);
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
   }
 
   .hero-note {
-    margin-top: 1rem;
-    font-size: 0.8rem;
+    margin-top: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    max-width: 30rem;
+    line-height: 1.55;
+  }
+
+  .hero-stats {
+    display: flex;
+    margin: 2.5rem 0 0;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--color-border);
+    max-width: 30rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--color-border);
+    padding-left: 1.25rem;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  .stat dt {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
     color: var(--color-muted);
   }
 
+  /* Hero collage (desktop only) */
+  .hero-visual {
+    position: relative;
+    display: none;
+    aspect-ratio: 1 / 1.02;
+    max-width: 500px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 980px) {
+    .hero-visual {
+      display: block;
+    }
+  }
+
+  .hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 6% -6% 0 4%;
+    background:
+      radial-gradient(closest-side, rgba(168, 139, 250, 0.38), rgba(241, 143, 189, 0.12) 55%, transparent 78%);
+    filter: blur(28px);
+    z-index: 0;
+  }
+
+  .collage-card {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .collage-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collage-main {
+    top: 0;
+    right: 2%;
+    width: 55%;
+    aspect-ratio: 2 / 3;
+    transform: rotate(2.5deg);
+    z-index: 2;
+  }
+
+  .collage-wide {
+    left: 0;
+    bottom: 3%;
+    width: 63%;
+    aspect-ratio: 3 / 2;
+    transform: rotate(-3.5deg);
+    z-index: 3;
+  }
+
+  .collage-small {
+    top: 5%;
+    left: 3%;
+    width: 36%;
+    aspect-ratio: 4 / 3;
+    transform: rotate(-6deg);
+    z-index: 1;
+  }
+
+  .collage-badge {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: color-mix(in srgb, var(--color-bg) 74%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--color-text);
+    font-size: 0.64rem;
+  }
+
+  /* Spacing */
   .block {
-    padding-block: 3rem;
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
   }
 
-  .block-label {
-    margin-bottom: 1.25rem;
-  }
-
-  .featured-grid {
+  /* Featured arrangement */
+  .featured-panel {
+    position: relative;
+    overflow: hidden;
     display: grid;
-    gap: 1.75rem;
+    gap: 1.5rem;
+    padding: 1.25rem;
   }
 
   @media (min-width: 760px) {
-    .featured-grid {
-      grid-template-columns: 280px 1fr;
-      align-items: start;
+    .featured-panel {
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+      padding: 1.75rem;
     }
+  }
+
+  @media (min-width: 1060px) {
+    .featured-panel {
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 2.75rem;
+      padding: 2rem;
+    }
+  }
+
+  .featured-panel::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -10%;
+    width: 60%;
+    height: 140%;
+    background: radial-gradient(closest-side, rgba(168, 139, 250, 0.22), transparent 75%);
+    pointer-events: none;
+  }
+
+  .featured-cover-link,
+  .featured-body {
+    position: relative;
+    min-width: 0;
   }
 
   .featured-cover-link {
     display: block;
+    max-width: 230px;
+    width: 100%;
+  }
+
+  @media (min-width: 760px) {
+    .featured-cover-link {
+      max-width: none;
+    }
   }
 
   .featured-cover {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 0.75rem;
+    display: block;
+    border-radius: 16px;
     object-fit: cover;
-    transition: transform 0.25s ease;
+    box-shadow: var(--shadow-cover);
+    transition: transform 0.3s ease;
   }
 
   .featured-cover-link:hover .featured-cover {
-    transform: scale(1.015);
+    transform: scale(1.015) rotate(-0.5deg);
+  }
+
+  .featured-body .kicker {
+    color: var(--color-accent);
   }
 
   .featured-title-link {
+    display: inline-block;
     text-decoration: none;
     color: inherit;
   }
 
   .featured-title {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    margin-block: 0 1rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    letter-spacing: -0.03em;
+    margin-block: 0.45rem 1.15rem;
+    transition: color 0.15s ease;
   }
 
   .featured-title-link:hover .featured-title {
     color: var(--color-accent);
   }
 
+  /* Releases + videos grids */
   .release-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 640px) {
     .release-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -252,71 +596,142 @@ const aboutTeaser =
     gap: 2rem 1.5rem;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 600px) {
     .video-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Photo strip: scroll-snap row on mobile, five even tiles on desktop */
+  .photo-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(62%, 1fr);
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .photo-strip img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    scroll-snap-align: start;
+    background-color: var(--color-surface);
+  }
+
+  @media (min-width: 900px) {
+    .photo-strip {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+      padding-bottom: 0;
+    }
+  }
+
+  /* Journal + About */
+  .split-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 920px) {
+    .split-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 3rem;
+      align-items: start;
     }
   }
 
   .journal-list {
     list-style: none;
-    margin: 0 0 1.25rem;
+    margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
   }
 
   .journal-item {
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-    padding-bottom: 0.9rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .journal-item:last-child {
     border-bottom: 1px solid var(--color-border);
   }
 
+  @media (min-width: 560px) {
+    .journal-item {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: baseline;
+    }
+  }
+
   .journal-date {
-    flex-shrink: 0;
     white-space: nowrap;
+    letter-spacing: 0.1em;
   }
 
   .journal-text {
     color: var(--color-text);
     font-size: 0.95rem;
+    line-height: 1.55;
   }
 
-  .journal-link {
-    display: inline-block;
+  .about-card {
+    display: flex;
+    gap: 1.15rem;
+    padding: 1.5rem;
+  }
+
+  .about-card-photo {
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2px solid var(--color-border-strong);
+    background-color: var(--color-surface-2);
+  }
+
+  .about-card-body {
+    min-width: 0;
+  }
+
+  .about-card-body .kicker {
+    display: block;
     color: var(--color-accent);
-    text-decoration: none;
-    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
   }
 
-  .journal-link:hover {
-    text-decoration: underline;
+  .about-card-body h2 {
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.65rem;
   }
 
   .about-teaser-text {
-    max-width: 38rem;
     color: var(--color-muted);
     line-height: 1.7;
-  }
-
-  .about-teaser-link {
-    display: inline-block;
-    margin-top: 1.25rem;
-    color: var(--color-accent);
-    text-decoration: none;
-    font-size: 0.9rem;
-  }
-
-  .about-teaser-link:hover {
-    text-decoration: underline;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .featured-cover {
+    .featured-cover,
+    .hero-kicker .dot,
+    .collage-badge .dot {
       transition: none;
+      animation: none;
     }
   }
 </style>

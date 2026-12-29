@@ -20,12 +20,12 @@ const thumbAlt = video.data.thumbnailAlt
 ---
 
 <a href={videoHref(lang, video.id)} class="video-card">
-  <span class="video-card-thumb-wrap">
+  <span class="video-card-frame">
     <img src={withBase(video.data.thumbnail)} alt={thumbAlt} loading="lazy" width="480" height="270" class="video-card-thumb" />
     <span class="video-card-play" aria-hidden="true" set:html={playIcon} />
   </span>
-  <p class="video-card-title">{video.data.title}</p>
-  <p class="kicker video-card-meta">{kindLabel} · {video.data.year}</p>
+  <span class="video-card-title">{video.data.title}</span>
+  <span class="kicker video-card-meta">{kindLabel} · {video.data.year}</span>
 </a>
 
 <style>
@@ -39,11 +39,18 @@ const thumbAlt = video.data.thumbnailAlt
     min-width: 0;
   }
 
-  .video-card-thumb-wrap {
+  .video-card-frame {
     position: relative;
     display: block;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
     overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow: 0 18px 36px -28px rgba(0, 0, 0, 0.85);
+    transition:
+      border-color 0.2s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
   }
 
   .video-card-thumb {
@@ -51,11 +58,19 @@ const thumbAlt = video.data.thumbnailAlt
     aspect-ratio: 16 / 9;
     object-fit: cover;
     display: block;
-    transition: transform 0.25s ease;
+    transition: transform 0.35s ease;
   }
 
-  .video-card:hover .video-card-thumb {
-    transform: scale(1.02);
+  .video-card:hover .video-card-frame,
+  .video-card:focus-visible .video-card-frame {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 26px 44px -28px rgba(0, 0, 0, 0.95);
+  }
+
+  .video-card:hover .video-card-thumb,
+  .video-card:focus-visible .video-card-thumb {
+    transform: scale(1.03);
   }
 
   .video-card-play {
@@ -67,31 +82,51 @@ const thumbAlt = video.data.thumbnailAlt
   }
 
   .video-card-play :global(svg) {
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0.6rem;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.75rem;
     border-radius: 999px;
-    background-color: color-mix(in srgb, var(--color-bg) 55%, transparent);
+    background-color: color-mix(in srgb, var(--color-bg) 58%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: var(--color-text);
     stroke: currentColor;
-    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .video-card:hover .video-card-play :global(svg) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    transform: scale(1.06);
   }
 
   .video-card-title {
+    display: block;
     margin-top: 0.75rem;
     font-family: var(--font-display);
     font-size: 0.95rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .video-card:hover .video-card-title {
+    color: var(--color-accent);
   }
 
   .video-card-meta {
-    margin-top: 0.2rem;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.66rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .video-card-thumb {
+    .video-card-frame,
+    .video-card-thumb,
+    .video-card-play :global(svg) {
       transition: none;
     }
   }

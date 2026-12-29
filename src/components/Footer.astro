@@ -6,20 +6,51 @@ import SineDivider from './SineDivider.astro';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+const prefix = lang === 'en' ? '/en' : '';
 const rssHref = withBase(lang === 'en' ? '/en/rss.xml' : '/rss.xml');
+const homeHref = withBase(lang === 'en' ? '/en/' : '/');
+
+const links = [
+  { href: withBase(`${prefix}/music`), label: t('nav.music') },
+  { href: withBase(`${prefix}/letras`), label: t('nav.lyrics') },
+  { href: withBase(`${prefix}/fotos`), label: t('nav.photos') },
+  { href: withBase(`${prefix}/videos`), label: t('nav.videos') },
+  { href: withBase(`${prefix}/journal`), label: t('nav.journal') },
+  { href: withBase(`${prefix}/about`), label: t('nav.about') },
+  { href: withBase(`${prefix}/comments`), label: t('nav.comments') },
+];
 ---
 
 <footer class="site-footer">
   <SineDivider />
-  <div class="container-page footer-row">
-    <p class="footer-line">
-      <span class="footer-name">Sennóide</span>
-      <span class="footer-sep">·</span>
-      <span>{t('footer.selfHosted')}</span>
-      <span class="footer-sep">·</span>
-      <a href={rssHref} class="footer-rss">RSS</a>
-    </p>
+  <div class="container-page footer-main">
+    <div class="footer-brand">
+      <a href={homeHref} class="footer-wordmark">
+        <svg class="footer-glyph" viewBox="0 0 28 16" aria-hidden="true">
+          <path d="M1 8 C4 2 7 2 10 8 S16 14 19 8 S25 2 27 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span>Sennóide</span>
+      </a>
+      <p class="footer-tagline">{t('footer.selfHosted')}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label={t('footer.nav')}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+        <li>
+          <a href={rssHref} class="footer-rss">RSS</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container-page footer-bottom">
     <p class="footer-copyright">© 2021–{year} Sennóide. {t('footer.rights')}</p>
+    <p class="footer-note kicker">{t('site.tagline')}</p>
   </div>
 </footer>
 
@@ -27,43 +58,103 @@ const rssHref = withBase(lang === 'en' ? '/en/rss.xml' : '/rss.xml');
   .site-footer {
     margin-top: 5rem;
     border-top: 1px solid var(--color-border);
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.28));
   }
 
-  .footer-row {
-    padding-block: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--color-muted);
-    font-size: 0.85rem;
+  .footer-main {
+    padding-block: 2.5rem 2rem;
+    display: grid;
+    gap: 2rem;
   }
 
-  .footer-name {
+  .footer-brand {
+    max-width: 24rem;
+  }
+
+  .footer-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
     color: var(--color-text);
-  }
-
-  .footer-sep {
-    margin: 0 0.5rem;
-  }
-
-  .footer-rss {
-    color: var(--color-muted);
     text-decoration: none;
   }
 
-  .footer-rss:hover {
+  .footer-glyph {
+    width: 26px;
+    height: 16px;
     color: var(--color-accent);
+  }
+
+  .footer-tagline {
+    margin-top: 0.65rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+  }
+
+  .footer-nav a {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-rss {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-bottom {
+    padding-block: 1.1rem 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
   }
 
   .footer-copyright {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.02em;
+    color: var(--color-muted);
   }
 
-  @media (min-width: 640px) {
-    .footer-row {
+  .footer-note {
+    font-size: 0.66rem;
+    opacity: 0.8;
+  }
+
+  @media (min-width: 760px) {
+    .footer-main {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 3rem;
+    }
+
+    .footer-nav ul {
+      justify-content: flex-end;
+      max-width: 36rem;
+    }
+
+    .footer-bottom {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;

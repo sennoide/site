@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations } from '../../lib/i18n';
+import { withBase } from '../../lib/paths';
+import { photoSrc } from '../../lib/photos';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -31,55 +33,155 @@ const sections = [
 
 <BaseLayout title={t('about.title')} description={t('about.intro')}>
   <section class="container-page about-page">
-    <p class="kicker">{t('section.about.label')}</p>
-    <h1>About</h1>
-    <p class="intro">{t('about.intro')}</p>
+    <div class="about-layout">
+      <header class="page-hero about-head">
+        <p class="kicker">{t('section.about.label')}</p>
+        <h1>About</h1>
+        <p class="intro">{t('about.intro')}</p>
+      </header>
 
-    <div class="sections">
-      {
-        sections.map((section) => (
-          <article class="about-section">
-            <h2>{section.heading}</h2>
-            <p>{section.body}</p>
-          </article>
-        ))
-      }
+      <aside class="about-aside">
+        <figure class="about-portrait">
+          <img
+            src={withBase(photoSrc('retrato', 800))}
+            alt={t('about.portraitAlt')}
+            width="756"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <p class="kicker about-caption">{t('home.kicker')}</p>
+      </aside>
+
+      <div class="sections about-body">
+        {
+          sections.map((section, i) => (
+            <article class="about-section">
+              <span class="kicker about-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .about-page {
-    padding-block: 4rem 5rem;
-    max-width: 42rem;
+    padding-block: 0 3rem;
   }
 
-  h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-block: 0.5rem 1.25rem;
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1.5rem;
   }
 
-  .intro {
-    color: var(--color-muted);
-    font-size: 1.05rem;
-    line-height: 1.65;
-    margin-bottom: 3rem;
+  .about-head {
+    padding-block: 3.5rem 2.25rem;
+  }
+
+  .about-body {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .about-aside {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 260px;
+    margin-bottom: 2.25rem;
+  }
+
+  .about-portrait {
+    margin: 0;
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-cover);
+  }
+
+  .about-portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .about-caption {
+    margin-top: 0.8rem;
+    text-align: center;
+    font-size: 0.64rem;
+  }
+
+  @media (min-width: 900px) {
+    .about-layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      grid-template-rows: auto 1fr;
+      column-gap: 4rem;
+      align-items: start;
+    }
+
+    .about-head {
+      grid-column: 1;
+      grid-row: 1;
+      padding-block: 4rem 2.5rem;
+    }
+
+    .about-body {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .about-aside {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: 108px;
+      max-width: none;
+      align-self: start;
+      margin-top: 4rem;
+      margin-bottom: 0;
+    }
   }
 
   .sections {
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+  }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about-section:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-index {
+    color: var(--color-accent);
+    padding-top: 0.35rem;
   }
 
   .about-section h2 {
-    font-size: 1.15rem;
-    color: var(--color-accent);
+    font-size: clamp(1.2rem, 2vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
     margin-bottom: 0.6rem;
   }
 
   .about-section p {
-    color: var(--color-text);
-    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 80%, var(--color-muted));
+    line-height: 1.8;
   }
 </style>

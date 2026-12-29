@@ -19,9 +19,11 @@ const coverAlt = release.data.coverAlt
 ---
 
 <a href={releaseHref(lang, release.id)} class="release-card">
-  <img src={withBase(release.data.cover)} alt={coverAlt} loading="lazy" width="320" height="320" class="release-card-cover" />
-  <p class="release-card-title">{release.data.title}</p>
-  <p class="kicker release-card-type">{typeLabel} · {release.data.year}</p>
+  <span class="release-card-frame">
+    <img src={withBase(release.data.cover)} alt={coverAlt} loading="lazy" width="320" height="320" class="release-card-cover" />
+  </span>
+  <span class="release-card-title">{release.data.title}</span>
+  <span class="kicker release-card-type">{typeLabel} · {release.data.year}</span>
 </a>
 
 <style>
@@ -37,32 +39,62 @@ const coverAlt = release.data.coverAlt
     min-width: 0;
   }
 
+  .release-card-frame {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: 0 18px 36px -28px rgba(0, 0, 0, 0.85);
+    transition:
+      border-color 0.2s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
   .release-card-cover {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 0.5rem;
     object-fit: cover;
-    transition: transform 0.25s ease;
+    display: block;
+    transition: transform 0.35s ease;
   }
 
-  .release-card:hover .release-card-cover {
-    transform: scale(1.02);
+  .release-card:hover .release-card-frame,
+  .release-card:focus-visible .release-card-frame {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 26px 44px -28px rgba(0, 0, 0, 0.95);
+  }
+
+  .release-card:hover .release-card-cover,
+  .release-card:focus-visible .release-card-cover {
+    transform: scale(1.03);
   }
 
   .release-card-title {
+    display: block;
     margin-top: 0.75rem;
     font-family: var(--font-display);
     font-size: 0.95rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .release-card:hover .release-card-title {
+    color: var(--color-accent);
   }
 
   .release-card-type {
-    margin-top: 0.2rem;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.66rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .release-card-frame,
     .release-card-cover {
       transition: none;
     }

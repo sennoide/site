@@ -108,23 +108,17 @@ const runtimeLabel = formatDuration(video.data.runtime);
     max-width: 48rem;
   }
 
-  .back-link {
-    display: inline-block;
-    font-size: 0.85rem;
-    color: var(--color-muted);
-    text-decoration: none;
+  .video-page .back-link {
     margin-bottom: 1.75rem;
-  }
-
-  .back-link:hover {
-    color: var(--color-accent);
   }
 
   .video-frame {
     aspect-ratio: 16 / 9;
-    border-radius: 0.75rem;
+    border-radius: 18px;
+    border: 1px solid var(--color-border);
     overflow: hidden;
     background-color: var(--color-surface);
+    box-shadow: var(--shadow-cover);
   }
 
   .video-frame video,
@@ -136,17 +130,23 @@ const runtimeLabel = formatDuration(video.data.runtime);
   }
 
   .video-meta {
-    margin-top: 1.75rem;
+    margin-top: 1.9rem;
+  }
+
+  .video-meta .kicker {
+    color: var(--color-accent);
   }
 
   .video-meta h1 {
-    font-size: clamp(1.6rem, 4vw, 2.25rem);
-    margin-block: 0.4rem 1rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-block: 0.5rem 1rem;
   }
 
   .video-description {
-    color: var(--color-muted);
-    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 78%, var(--color-muted));
+    line-height: 1.75;
   }
 
   .cross-link {

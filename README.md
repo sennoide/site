@@ -64,13 +64,30 @@ inside Tailwind's `@theme` block (so `bg-bg`, `text-muted`, `bg-accent`,
 `font-display`, etc. all work as utility classes):
 
 ```
---color-bg:      #0f0e14
---color-surface: #19161f   (cards — the audio player's background, etc.)
---color-text:    #f4f3f7
---color-muted:   #9c97aa
---color-border:  #2d2a37
---color-accent:  #9e7dfa
+--color-bg:            #0b0a10
+--color-bg-soft:       #100e18
+--color-surface:       #16131f   (cards — the audio player's background, etc.)
+--color-surface-2:     #1c1829
+--color-text:          #f5f2fa
+--color-muted:         #a29bb2
+--color-border:        #2a2539
+--color-border-strong: #3d3657
+--color-accent:        #a88bfa
+--color-accent-strong: #8d6bf3
+--color-accent-soft:   rgba(168, 139, 250, 0.14)
+--color-accent-contrast: #0b0a10
+--color-warm:          #ffb27a
 ```
+
+The redesign ("luminous archive") layers a few shared utilities on top in
+`global.css`: `.page-hero` (page headers with kicker, title and intro),
+`.btn` / `.btn-primary` / `.btn-ghost`, `.link-arrow`, `.back-link`,
+`.section-head`, `.year-head` / `.year-label` / `.year-rule` / `.year-count`,
+`.panel` (surface cards), and `.skip-link`. Radii are `--radius-sm: 10px`,
+`--radius-md: 16px`, `--radius-lg: 24px`; shadows are `--shadow-soft` and
+`--shadow-cover`; gradients are `--gradient-accent` and `--gradient-surface`.
+The old token names are kept, so the players and existing component CSS keep
+working unchanged.
 
 Headings use Space Grotesk, body text uses Inter, and IBM Plex Mono is
 reserved for technical/incidental detail — years, catalog numbers,
@@ -171,6 +188,27 @@ shown as-is in its original language on both `/letras/...` and
 strings are translated. The **Letras** index (`/letras`, `/en/letras`)
 groups every release that has lyric files into an album-by-album gallery.
 
+## Photos
+
+The **Fotos** / **Photos** section (`/fotos`, `/en/fotos`) is a bilingual
+gallery of real studio, portrait, and live photos. It is deliberately not a
+content collection: the catalogue is a handwritten array in
+`src/lib/photos.ts`, because the gallery is one page with no per-photo
+routes. Each entry holds a slug, pixel dimensions (so the masonry reserves
+space and doesn't jump while loading), a `group` (`estudio` or `palco`, used
+by the filter chips), an optional `year`, and `{ pt, en }` pairs for `alt`
+and `caption`.
+
+Images live in `public/photos/` as two pre-optimized WebP sizes per photo:
+`<slug>-800.webp` for the masonry grid and `<slug>-1600.webp` for the
+lightbox. The gallery (`src/components/PhotosIndex.astro`) lays them out in
+CSS columns and opens a native `<dialog>` lightbox — keyboard ←/→/Home/End/Esc,
+click-outside to close, touch swipe, neighbor preloading — wired up in
+`src/components/photosGallery.client.ts`. The homepage reuses three of the
+same photos in its hero collage and five in the Fotos strip. See
+**"Adding or replacing a photo"** in [CONTENT.md](./CONTENT.md) for the
+recipe.
+
 **The audio, artwork, and video under `public/*/placeholder/` are
 placeholders**, not real Sennóide material — synthesized sine-wave clips,
 generated SVG covers, and a generated waveform-visualizer render (see next
@@ -259,7 +297,8 @@ src/
   components/
     Nav, Footer, SineDivider, EmptyState, ReleaseCard, VideoCard
     HomePage, MusicIndex, ReleasePage, JournalPage, VideosIndex, VideoPage,
-    CommentsPage, LetrasIndex, LyricPage   ← shared pt/en page templates
+    CommentsPage, LetrasIndex, LyricPage, PhotosIndex   ← shared pt/en page templates
+    photosGallery.client.ts   filter chips + <dialog> lightbox for PhotosIndex
     player/   ReleasePlayer.astro + releasePlayer.client.ts,
               LyricPlayer.astro + lyricPlayer.client.ts
   layouts/      BaseLayout.astro — every page renders through this
@@ -267,6 +306,7 @@ src/
                 music/[slug].astro + en/music/[slug].astro — release pages
                 letras.astro + letras/[...slug].astro + en/letras/... — lyric gallery/pages
                 videos/[slug].astro + en/videos/[slug].astro — video pages
+                fotos.astro + en/fotos.astro — photo gallery
                 rss.xml.ts + en/rss.xml.ts — feed endpoints, not pages
   lib/
     i18n.ts       dictionary + language-switching helpers
@@ -275,11 +315,13 @@ src/
     videos.ts     sort/cross-link helpers for the videos collection
     comments.ts   sort helper for the comments collection
     lyrics.ts     lyric-sheet parser + lyric lookup helpers
+    photos.ts     photo catalogue, groups, and src/srcset helpers
     player/       engine.ts, waveform.ts, mediaSession.ts
   content/      releases/ journal/ videos/ comments/ lyrics/ — Markdown + frontmatter, see Content model
   content.config.ts   Zod schemas for the five collections
   styles/       global.css — tokens, fonts, base styles
 scripts/        placeholder audio/artwork/video generators
+public/photos/  optimized WebP photos (-800 for grid, -1600 for lightbox)
 ```
 
 ## Before this goes live
@@ -328,3 +370,8 @@ before deploying:
   album-by-album lyric gallery (`/letras`, `/en/letras`), per-track lyric
   pages with artwork, a single-song player, large-type lyric sections and
   Ficha Técnica credits; release pages link to their album's lyrics.
+- **Phase 6 — Redesign + Fotos** ✅: refreshed "luminous archive" design
+  system (tokens, shared utilities, nav/footer, page heroes, cards), a
+  redesigned homepage with a photo collage, stats and numbered sections,
+  and the bilingual **Fotos / Photos** gallery (`/fotos`, `/en/fotos`) with
+  category filter chips and a keyboard/swipe lightbox.

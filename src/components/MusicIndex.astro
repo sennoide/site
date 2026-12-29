@@ -22,16 +22,25 @@ const aiArrangements = releases
 const yearGroups = groupByYear(releases);
 ---
 
-<BaseLayout title={t('music.title')} description={t('site.description')}>
-  <section class="container-page music-hero">
+<BaseLayout title={t('music.title')} description={t('music.intro')}>
+  <section class="container-page page-hero">
     <p class="kicker">{t('nav.music')}</p>
     <h1>{t('music.title')}</h1>
+    <div class="hero-row">
+      <p class="intro">{t('music.intro')}</p>
+      <p class="kicker hero-count">{releases.length} {t('home.stat.releases')}</p>
+    </div>
   </section>
 
   {
     aiArrangements.length > 0 && (
       <section class="container-page block">
-        <h2 class="kicker block-label">{t('music.aiSection')}</h2>
+        <div class="section-head">
+          <div>
+            <span class="kicker">01</span>
+            <h2>{t('music.aiSection')}</h2>
+          </div>
+        </div>
         <p class="ai-note">{t('music.aiSectionNote')}</p>
         <div class="release-grid">
           {aiArrangements.map((release) => (
@@ -51,7 +60,11 @@ const yearGroups = groupByYear(releases);
       ) : (
         yearGroups.map((group) => (
           <div class="year-group">
-            <h2 class="kicker year-label">{group.year}</h2>
+            <div class="year-head">
+              <h2 class="year-label">{group.year}</h2>
+              <span class="year-rule" aria-hidden="true" />
+              <span class="year-count">{group.releases.length}</span>
+            </div>
             <div class="release-grid">
               {group.releases.map((release) => (
                 <ReleaseCard release={release} lang={lang} />
@@ -65,58 +78,62 @@ const yearGroups = groupByYear(releases);
 </BaseLayout>
 
 <style>
-  .music-hero {
-    padding-block: 3rem 2rem;
+  .hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
   }
 
-  .music-hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-block: 0.4rem 0;
+  .hero-row .intro {
+    flex: 1 1 26rem;
+  }
+
+  .hero-count {
+    white-space: nowrap;
   }
 
   .block {
-    padding-block: 2.5rem;
-  }
-
-  .block-label {
-    margin-bottom: 0.5rem;
+    padding-block: 1rem 2.5rem;
   }
 
   .ai-note {
     color: var(--color-muted);
-    max-width: 38rem;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
+    max-width: 42rem;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+    font-size: 0.95rem;
   }
 
   .release-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 540px) {
     .release-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 820px) {
     .release-grid {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1060px) {
+    .release-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
   .timeline {
-    padding-block: 1rem 4rem;
+    padding-block: 2.5rem 4rem;
     display: flex;
     flex-direction: column;
-    gap: 2.75rem;
-  }
-
-  .year-label {
-    margin-bottom: 1.25rem;
-    font-size: 0.85rem;
+    gap: 3rem;
   }
 </style>

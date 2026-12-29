@@ -184,6 +184,52 @@ Ayrton Farias: Vozes, Guitarra
   from the release's own frontmatter, so there's no need to duplicate
   them here.
 
+## Adding or replacing a photo
+
+The gallery on `/fotos` (and `/en/fotos`) is not a content collection — the
+catalogue is the `photos` array in `src/lib/photos.ts`. Each photo needs
+two WebP files in `public/photos/`:
+
+- `<slug>-800.webp` — shown in the masonry grid (about 800 px on the long edge)
+- `<slug>-1600.webp` — shown in the lightbox (about 1600 px on the long edge)
+
+Pick a lowercase, hyphenated `slug` once (it is also the filename stem).
+Convert the original with any tool that can export WebP, applying the EXIF
+orientation first — e.g. with `sharp`:
+
+```js
+import sharp from 'sharp';
+await sharp('original.jpg').rotate().resize({ width: 1600, withoutEnlargement: true })
+  .webp({ quality: 82 }).toFile('public/photos/my-photo-1600.webp');
+await sharp('original.jpg').rotate().resize({ width: 800, withoutEnlargement: true })
+  .webp({ quality: 80 }).toFile('public/photos/my-photo-800.webp');
+```
+
+Then add an entry to `photos` in `src/lib/photos.ts`:
+
+```ts
+{
+  slug: 'my-photo',
+  width: 1600,        // pixel width of the -1600 file (after rotation)
+  height: 1067,       // pixel height of the -1600 file (after rotation)
+  group: 'estudio',   // 'estudio' (filter chip: Estúdio / Studio) or 'palco' (Palco / Live)
+  year: 2024,         // optional — omit the key if unknown
+  caption: { pt: 'Ensaio', en: 'Rehearsal' },
+  alt: {
+    pt: 'Descrição do que aparece na foto.',
+    en: 'Description of what is in the photo.',
+  },
+},
+```
+
+The order of the array is the order the photos appear (in a CSS-columns
+masonry). `alt` is read by screen readers, so describe what is actually in
+the photo rather than repeating the caption. The homepage hero collage and
+Fotos strip in `src/components/HomePage.astro` reference photos by slug
+(`getPhoto('sessao-estudio')`, `stripPhotos`, `heroMain`/`heroWide`/
+`heroSmall` near the top of the frontmatter) — keep those slugs around, or
+point them at new photos if you remove one.
+
 ## Rewriting the About page
 
 `src/pages/about.astro` (Portuguese) and `src/pages/en/about.astro`
@@ -205,6 +251,9 @@ file and both languages update):
   ...) — one for `pt`, one for `en`.
 - **About teaser paragraph** — the `aboutTeaser` variable near the top of
   `HomePage.astro`'s frontmatter, already split `pt`/`en`.
+- **Hero collage photos and section strip** — `heroMain`, `heroWide`,
+  `heroSmall` and `stripPhotos` near the bottom of that frontmatter; they
+  take slugs from `src/lib/photos.ts` (see **Adding or replacing a photo**).
 
 Most short, repeated UI strings (nav labels, button text, empty-state
 messages) live the same way in `src/lib/i18n.ts` — search for the English

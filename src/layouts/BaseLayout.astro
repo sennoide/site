@@ -28,6 +28,7 @@ const enPath = getLocalizedPath(Astro.url.pathname, 'en');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
 
+    <meta name="theme-color" content="#0b0a10" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="pt-BR" href={new URL(ptPath, Astro.site)} />
@@ -46,8 +47,9 @@ const enPath = getLocalizedPath(Astro.url.pathname, 'en');
     <title>{title} · Sennóide</title>
   </head>
   <body class="min-h-screen flex flex-col">
+    <a href="#main" class="skip-link">{t('nav.skip')}</a>
     <Nav />
-    <main class="flex-1">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
