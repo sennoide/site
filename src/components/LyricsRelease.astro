@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import { withBase } from '../lib/paths';
+
+const { release, entries } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = lang === 'en' ? '/en/lyrics' : '/letras';
+const sorted = [...entries].sort((a,b) => a.data.trackIndex-b.data.trackIndex);
+const coverAlt = release.data.coverAlt?.[lang as Lang] ?? release.data.title;
+---
+
+<BaseLayout title={`${t('lyrics.title')} — ${release.data.title}`} description={release.data.description[lang as Lang] ?? release.data.description.pt}>
+  <main class="container-page album-archive">
+    <a class="back-link" href={withBase(prefix)}>← {t('lyrics.back')}</a>
+    <header class="album-heading">
+      <img src={withBase(release.data.cover)} alt={coverAlt} />
+      <div>
+        <p class="kicker">{t('lyrics.album')} · {release.data.year}</p>
+        <h1>{release.data.title}</h1>
+        <p>{release.data.description[lang as Lang] ?? release.data.description.pt}</p>
+        <span class="kicker">{sorted.length} {t('lyrics.tracks')}</span>
+      </div>
+    </header>
+    <section class="song-list" aria-label={t('lyrics.title')}>
+      <div class="list-heading kicker"><span>{lang === 'en' ? 'NO.' : 'Nº'}</span><span>{lang === 'en' ? 'TRACK' : 'FAIXA'}</span><span>{lang === 'en' ? 'MATERIAL' : 'CONTEÚDO'}</span></div>
+      {sorted.map((entry) => {
+        const trackSlug = entry.id.split('/').at(-1);
+        return (
+          <a class="song-row" href={withBase(`${prefix}/${release.id}/${trackSlug}`)}>
+            <span class="song-number">{String(entry.data.trackIndex + 1).padStart(2,'0')}</span>
+            <span class="song-title">{entry.data.title}</span>
+            <span class="song-kind">{entry.data.instrumental ? t('lyrics.instrumental') : (lang === 'en' ? 'LYRICS' : 'LETRA')} <span>↗</span></span>
+          </a>
+        );
+      })}
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .album-archive { padding-block:2.5rem 6rem; }
+  .back-link { display:inline-block; color:var(--color-muted); text-decoration:none; font-size:.85rem; margin-bottom:2.5rem; }
+  .back-link:hover { color:var(--color-accent); }
+  .album-heading { display:grid; grid-template-columns:minmax(180px, .8fr) 1.2fr; gap:clamp(1.5rem,5vw,4rem); align-items:center; margin-bottom:4rem; }
+  .album-heading img { width:100%; aspect-ratio:1; object-fit:cover; border:1px solid var(--color-border); }
+  .album-heading h1 { font-size:clamp(2.6rem,6vw,5rem); letter-spacing:-.06em; line-height:.98; margin:.5rem 0 1rem; }
+  .album-heading p:not(.kicker) { color:var(--color-muted); line-height:1.75; max-width:600px; margin-bottom:1.4rem; }
+  .album-heading .kicker { font-size:.68rem; }
+  .song-list { border-top:1px solid var(--color-border); }
+  .list-heading,.song-row { display:grid; grid-template-columns:3.5rem minmax(0,1fr) minmax(8rem, auto); gap:1rem; align-items:center; }
+  .list-heading { padding:.8rem .75rem; font-size:.65rem; }
+  .song-row { padding:1rem .75rem; border-top:1px solid var(--color-border); text-decoration:none; transition:background .2s; }
+  .song-row:hover { background:var(--color-surface); }
+  .song-number { font: .8rem var(--font-mono); color:var(--color-muted); }
+  .song-title { color:var(--color-text); font-family:var(--font-display); font-size:1.05rem; }
+  .song-kind { color:var(--color-muted); font: .62rem var(--font-mono); letter-spacing:.06em; text-align:right; }
+  .song-kind span { color:var(--color-accent); padding-left:.4rem; }
+  @media(max-width:640px) { .album-heading { grid-template-columns: minmax(0, .8fr) 1.2fr; gap:1rem; align-items:start; } .album-heading h1 { font-size:2rem; } .album-heading p:not(.kicker) { font-size:.8rem; line-height:1.5; } .list-heading,.song-row { grid-template-columns:2rem minmax(0,1fr); gap:.65rem; } .list-heading span:last-child { display:none; } .song-kind { grid-column:2; text-align:left; margin-top:-.5rem; } .song-title { font-size:.9rem; } }
+</style>

@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import LyricsRelease from '../../components/LyricsRelease.astro';
+export async function getStaticPaths() {
+  const [entries, releases] = await Promise.all([getCollection('lyrics'), getCollection('releases', ({ data }) => !data.draft)]);
+  return releases.flatMap((release) => {
+    const matching = entries.filter((entry) => entry.data.release === release.id);
+    return matching.length ? [{ params: { release: release.id }, props: { release, entries: matching } }] : [];
+  });
+}
+---
+<LyricsRelease {...Astro.props} />
